@@ -6506,9 +6506,13 @@
          display:flex;align-items:center;justify-content:center;
          padding:calc(24px + var(--safe-t)) 20px calc(24px + var(--safe-b));
          box-sizing:border-box;
-         background-color:transparent;         /* see .veil — the sampler */
-         background-image:linear-gradient(rgba(0,0,0,.9),rgba(0,0,0,.9));
-         -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+         /* Surface Dark, flat. It was 90% black on a 5 blur because there
+            was a page under it worth half-seeing; there is nothing under this
+            one that has started yet, so the blur is a compositing layer being
+            paid for out of view. background-color stays transparent and the
+            fill is an image — the bar's surface sampler reads colour. */
+         background-color:transparent;
+         background-image:linear-gradient(#101010,#101010);
          opacity:0;visibility:hidden;
          transition:opacity .42s cubic-bezier(.22,1,.3,1),
                     visibility 0s linear .42s;
@@ -6516,9 +6520,14 @@
             759 of viewport is 0.02108 per px */
          --pf:clamp(64px, calc(64px + (100vw - 393px)*.02108), 80px);
          --pd:clamp(24px, calc(24px + (100vw - 393px)*.01054), 32px);
-         --pt:clamp(18px, calc(18px + (100vw - 393px)*.002635), 20px);
+         --pt:clamp(20px, calc(20px + (100vw - 393px)*.00527), 24px);
          --pb:clamp(16px, calc(16px + (100vw - 393px)*.002635), 18px);
-         --pw:clamp(279px, calc(279px + (100vw - 393px)*.0672), 330px)}
+         --pw:clamp(292px, calc(292px + (100vw - 393px)*.05006), 330px);
+         --pbh:clamp(48px, calc(48px + (100vw - 393px)*.01054), 56px);
+         /* the copy sits ABOVE the middle, and by a long way on a phone:
+            133 up at 393, 28.5 up at 1440. Both frames state it, so this one
+            runs the whole way to 1440 rather than topping out at 1152. */
+         --pgy:clamp(-133px, calc(-133px + (100vw - 393px)*.09981), -28.5px)}
   html.pin-open .pgate{opacity:1;visibility:visible;
          transition:opacity .42s cubic-bezier(.22,1,.3,1),visibility 0s}
   html.pin-open,html.pin-open body{overflow:hidden}
@@ -6526,32 +6535,45 @@
   /* the card is a column: 593:48011 is VERTICAL, gap 40, centred. Its width
      is the filled row — five fields and four 8s — so the four-field state
      sits centred inside the same box the five-field state fills. */
-  .pgcard{display:flex;flex-direction:column;align-items:center;gap:40px;
+  /* 432 at 80 — FIVE seats and four 8s, because the arrow is the fifth and
+     the row has to be able to grow into it. The four-field state sits
+     centred inside the same box the five-field state fills, so the digits
+     do not shuffle sideways when the arrow arrives. */
+  .pgcard{display:flex;flex-direction:column;align-items:center;gap:24px;
           width:100%;max-width:calc(var(--pf)*5 + 32px)}
 
   /* 593:48105 — VERTICAL, gap 12, centred */
-  .pghead{display:flex;flex-direction:column;align-items:center;gap:12px;
+  .pghead{display:flex;flex-direction:column;align-items:center;gap:8px;
           width:100%}
+  /* cap-trimmed, so the 8 under it is 8 of AIR and not 8 plus half a line
+     box either side. The sub is not trimmed in the frame and is not trimmed
+     here — it is two lines, and trimming it would close the leading between
+     them as well as around them. */
   .pgtitle{margin:0;font-family:var(--font-ui);font-size:var(--pt);
            font-weight:600;line-height:1.45;letter-spacing:0;
-           color:#F8F8F8;text-align:center}
+           color:#F8F8F8;text-align:center;
+           text-box:trim-both cap alphabetic;
+           text-box-trim:trim-both;text-box-edge:cap alphabetic}
   .pgbody{margin:0;max-width:var(--pw);
           font-family:var(--font-ui);font-size:var(--pb);
-          font-weight:500;line-height:1.25;letter-spacing:0;
+          font-weight:500;line-height:1.15;letter-spacing:0;
           color:#777777;text-align:center}
 
-  .pgfields{display:flex;flex-direction:column;align-items:center;width:100%}
+  .pgfields{position:relative;display:flex;flex-direction:column;
+            align-items:center;width:100%}
   /* 593:47996 — HORIZONTAL, gap 8, centred */
   .pgrow{display:flex;align-items:center;justify-content:center;gap:8px}
 
-  /* 593:47978 — 80 square, r999, 1.4 inside, and the 0/4/32 shadow at 4%.
-     Three inks, all read off the frames: an empty field that is not the
-     one you are on is #71747B with a #9CA1A4 digit, the one you are on and
-     every filled one is #E7E7E7 with a #F8F8F8 digit, and the whole row
-     goes #F17474 when the code is refused. */
+  /* 760:74323 — 80 square, r999, 1.4 inside, and the 0/4/32 shadow at 4%.
+     Three inks, all read off the frames: an empty field that is not the one
+     you are on is Divider Dark with a #9CA1A4 digit, the one you are on and
+     every filled one is #E7E7E7 with a #F8F8F8 digit, and the whole row goes
+     #F17474 when the code is refused. The dim ring came down from #71747B to
+     #1E1E1E in the update — four grey rings on black were reading as the
+     loudest thing on a page whose whole job is to be quiet. */
   .pgin{flex:none;width:var(--pf);height:var(--pf);box-sizing:border-box;
         padding:0;margin:0;border-radius:999px;
-        border:1.4px solid #71747B;background:none;outline:none;
+        border:1.4px solid #1E1E1E;background:none;outline:none;
         font-family:var(--font-ui);font-size:var(--pd);font-weight:600;
         line-height:1.45;letter-spacing:0;color:#9CA1A4;text-align:center;
         box-shadow:0 4px 32px rgba(26,26,26,.04);
@@ -6620,31 +6642,122 @@
      box grows with it so the buttons do not move. It sits just under the
      row rather than in the 40 gap — the message belongs to the fields, not
      to the card. */
-  .pgerr{margin:10px 0 0;height:15px;
+  /* 593:48144 draws this at 10 Regular in #F17474. It ships at 12: ten is
+     legible on a 1440 artboard and marginal on a real screen, and this is the
+     one line that turns up exactly when somebody is already stuck.
+
+     OUT OF THE FLOW. The frame draws 24 between the row and GET CODE and no
+     error at all, so a line reserved in the column costs 25 of that 24 and
+     the button sits a whole line lower than it is drawn — at rest, forever,
+     for a state most people never see. Absolute, it lands IN the gap: the
+     spacing is the drawn spacing, and nothing moves when the message
+     arrives. Which is why both messages have to fit one line. */
+  .pgerr{position:absolute;top:100%;left:0;right:0;margin:10px auto 0;
          font-family:var(--font-ui);font-size:12px;font-weight:400;
-         line-height:1.25;letter-spacing:0;color:#F17474;text-align:center}
+         line-height:1.25;letter-spacing:0;color:#F17474;text-align:center;
+         max-width:var(--pw)}
+
+  /* the second refusal lights the button for a beat rather than shouting at
+     it — the copy has already said where to go, this only says WHERE */
+  .pgcode.lit{background:#2A2A2A}
 
   /* 593:48071 — HORIZONTAL, gap 12. GO BACK carries no fill, GET CODE is
      Text Dark 1. Both are 48 tall on 24 of side padding. */
-  .pgacts{display:flex;align-items:center;justify-content:center;gap:12px}
+  .pgacts{display:flex;align-items:center;justify-content:center}
   .pgbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;
-         height:48px;padding:0 24px;box-sizing:border-box;
+         width:222px;height:var(--pbh);padding:0 24px;box-sizing:border-box;
          border:0;border-radius:999px;background:none;cursor:pointer;
          font-family:var(--font-ui);font-size:14px;font-weight:600;
          line-height:1;letter-spacing:0;text-transform:uppercase;
          text-decoration:none;white-space:nowrap;
          box-shadow:0 4px 32px rgba(26,26,26,.04);
          transition:color .3s ease, background-color .3s ease}
-  .pgback{color:#9CA1A4}
-  .pgback:hover{color:#F8F8F8}
   .pgcode{background:#1A1A1A;color:#F8F8F8}
   .pgcode:hover{background:#2A2A2A}
 
   /* the 393 frame: the copy shrinks a shade further than the interpolation
      alone and GO BACK loses 8 a side, which is what 593:48208 draws */
   @media (max-width:720px){
-    .pgbody{color:#9F9F9F;line-height:1.2}
-    .pgback{padding:0 16px}
+    .pgbody{color:#9F9F9F}
+  }
+
+
+  /* 760:74665 — the bar. The site's own bar has not booted, so the door
+     carries its own: the wordmark against the two links, on the 40 guide. */
+  .pgtop{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;
+         padding:calc(40px + var(--safe-t)) 40px 0;
+         display:flex;align-items:center;justify-content:space-between;
+         white-space:nowrap}
+  .pgmark{font-family:var(--font-ui);font-size:20px;font-weight:700;
+          line-height:1.45;letter-spacing:-.02em;text-transform:uppercase;
+          color:#F8F8F8;
+          text-box:trim-both cap alphabetic;
+          text-box-trim:trim-both;text-box-edge:cap alphabetic}
+  .pglinks{display:flex;align-items:center;gap:16px;
+           font-family:var(--font-ui);font-size:16px;font-weight:500;
+           line-height:1;letter-spacing:0}
+  .pglinks a{color:#F8F8F8;text-decoration:none;text-transform:uppercase;
+             text-box:trim-both cap alphabetic;
+             text-box-trim:trim-both;text-box-edge:cap alphabetic;
+             transition:color .25s ease}
+  .pglinks a:hover{color:#9CA1A4}
+  .pglinks i{font-style:normal;color:#9CA1A4;letter-spacing:-.06em}
+
+  /* The copy does NOT sit in the middle of the window — it sits above it,
+     and by a long way on a phone. The lock render that used to hang over it
+     has gone from both frames; the offset it was there to make room for has
+     not, and the copy is better for the air under it. */
+  .pgstage{position:relative;display:flex;justify-content:center;
+           width:100%;transform:translateY(var(--pgy))}
+
+  /* 761:74795 — 393 square at 80%, its centre 202.5 above the copy's. The
+     drawing lays a #101010 gradient OVER it from 16% to 64%; a mask is the
+     same picture and does not have to know what colour the ground is. */
+  /* 761:74749 — the strip along the foot. 16 label over 18 value on a 12,
+     both cap-trimmed, with 1.4 hairlines in Divider Dark stretched to the
+     tallest cell. */
+  .pgfacts{position:absolute;left:40px;right:40px;
+           bottom:calc(40px + var(--safe-b));
+           display:flex;align-items:stretch;justify-content:space-between}
+  .pgfact{display:flex;flex-direction:column;justify-content:center;
+          gap:12px;padding:4px 0;font-family:var(--font-ui);
+          font-weight:500;line-height:1.5;letter-spacing:0}
+  .pgfl{font-size:16px;color:#9CA1A4;text-transform:uppercase;
+        text-box:trim-both cap alphabetic;
+        text-box-trim:trim-both;text-box-edge:cap alphabetic}
+  .pgfv{font-size:18px;color:#F8F8F8;
+        text-box:trim-both cap alphabetic;
+        text-box-trim:trim-both;text-box-edge:cap alphabetic}
+  .pgfr{flex:none;width:1.4px;align-self:stretch;background:#1E1E1E}
+
+  /* ── 761:74813 · the phone ────────────────────────────────────────
+     Same door, three changes. The bar drops its written links for the two
+     48 pills every other mobile bar on the site carries. The strip stops
+     being one row of six between hairlines and becomes two rows of three
+     UNDER them — a rule over each cell rather than between them, which is
+     the only way six facts fit on 353. And LOVE FOR is shorter, because
+     "Design, Craft, and Code" is three lines in a 107 column. */
+  @media (max-width:900px){
+    .pgtop{padding:calc(24px + var(--safe-t)) 20px 0}
+    .pgmark{font-size:24px}
+    .pglinks{display:none}
+    .pgric{display:flex;align-items:center;gap:8px;height:48px}
+    .pgric .nvic{width:48px;height:48px;background:var(--w-cont);color:var(--w-1)}
+
+    /* 761:74945 etc — two columns of three, CENTRED, each under its own rule
+       rather than beside one. And on the 40 guide, not the bar's 20: the
+       columns are 136.5 with 40 between them, which is what puts a fact's
+       centre over the middle of its half. */
+    .pgfacts{left:40px;right:40px;
+             bottom:calc(var(--safe-b) + clamp(56px, calc(100dvh - 714px), 138px));
+             display:grid;grid-template-columns:1fr 1fr;gap:40px;
+             align-items:start}
+    .pgfr{display:none}
+    .pgfact{align-items:center;text-align:center;gap:8px;
+            padding:24px 0 0;border-top:1.4px solid #1E1E1E;
+            justify-content:flex-start}
+    .pgfl{font-size:14px}
+    .pgfv{font-size:16px}
   }
 
   /* the custom pointer sits at 9999 and its chip at 9998; the gate is at
@@ -6659,8 +6772,8 @@
   html.pin-open .pgate,
   html.pin-open .pgate *{cursor:default!important}
   html.pin-open .pgin{cursor:text!important}
-  html.pin-open .pggo,
-  html.pin-open .pgbtn{cursor:pointer!important}
+  html.pin-open .pggo,html.pin-open .pgbtn,
+  html.pin-open .pglinks a{cursor:pointer!important}
 
   /* the gate is a state change, not a performance. The selectors have to
      match the ones they are cancelling — html.pin-open .pgate outranks a
@@ -6970,6 +7083,20 @@
 </style>
 </head>
 <body>
+<!-- ── the door, decided before anything else runs — 760:74316 ────────
+     Whether the site is allowed to boot at all is the first question on the
+     page, so it is answered in the first script on the page. Everything that
+     makes an arrival — the loader's letters, the hero landing, a deep link's
+     own landing — is handed to __doorWait instead of being run, and the queue
+     is spent the moment the code lands. A visitor who has already answered
+     gets today's boot exactly, on the same frame. -->
+<script>
+window.__doorOpen=(function(){ try{ return localStorage.getItem('kj.door')==='open'; }
+                               catch(e){ return false; } })();
+window.__doorQ=[];
+window.__doorWait=function(fn){ if(window.__doorOpen) fn(); else window.__doorQ.push(fn); };
+if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-shut');
+</script>
 <div class="curchip" id="curchip" aria-hidden="true"><span><b class="chiplock" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M11.3322 7.08333V5.08333C11.3322 3.24238 9.83981 1.75 7.99886 1.75C6.15791 1.75 4.66553 3.24238 4.66553 5.08333V7.08333M5.86553 13.75H10.1322C11.2523 13.75 11.8124 13.75 12.2402 13.532C12.6165 13.3403 12.9225 13.0343 13.1142 12.658C13.3322 12.2302 13.3322 11.6701 13.3322 10.55V10.2833C13.3322 9.16323 13.3322 8.60318 13.1142 8.17535C12.9225 7.79903 12.6165 7.49307 12.2402 7.30132C11.8124 7.08333 11.2523 7.08333 10.1322 7.08333H5.86553C4.74542 7.08333 4.18537 7.08333 3.75755 7.30132C3.38122 7.49307 3.07526 7.79903 2.88351 8.17535C2.66553 8.60318 2.66553 9.16323 2.66553 10.2833V10.55C2.66553 11.6701 2.66553 12.2302 2.88351 12.658C3.07526 13.0343 3.38122 13.3403 3.75755 13.532C4.18537 13.75 4.74542 13.75 5.86553 13.75Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Read more</span></div>
 <div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24"/><text x="24" y="24" text-anchor="middle" dominant-baseline="central">Read more</text></svg></div>
 
@@ -7080,11 +7207,11 @@
         <!-- ONE LOCK ON THE SITE. This card used to carry its own inline
              gate — a string passcode in the markup, a field that grew out of
              the pill, its own Get code button. NFL is a locked study exactly
-             like Volvo, and a locked study asks in one place: the four-seat
-             scrim, the same one a locked row in the menu raises. So this is
-             now just a button that hands the page over. -->
+             like Volvo, and nothing on the rail is locked any more — the
+             door at the front has already been answered. So this is just a
+             button that hands the page over. -->
         <div class="cta">
-          <button class="card-cta gatebtn" type="button" data-gate="nfl">View work<span class="gbar" aria-hidden="true"><svg viewBox="0 0 15 10" width="15" height="10" fill="none"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button class="card-cta gatebtn" type="button" data-page="nfl">View work<span class="gbar" aria-hidden="true"><svg viewBox="0 0 15 10" width="15" height="10" fill="none"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </div>
       </div>
     </div>
@@ -8462,7 +8589,7 @@
           
         </span>
       </div>
-      <div class="nprow" role="link" tabindex="0" data-page="nfl" data-lock
+      <div class="nprow" role="link" tabindex="0" data-page="nfl"
            style="--brand:#FFFFFF;--mk:#1A1A1A;--mw:35.5%;--mh:46.875%"
            aria-label="NFL case study">
         <span class="npstack">
@@ -8471,7 +8598,7 @@
           
         </span>
       </div>
-      <div class="nprow" role="link" tabindex="0" data-page="volvo" data-lock
+      <div class="nprow" role="link" tabindex="0" data-page="volvo"
            style="--brand:#FFFFFF;--mk:#1A1A1A;--mw:43.75%;--mh:43.75%"
            aria-label="Volvo case study">
         <span class="npstack">
@@ -8506,37 +8633,82 @@
      and because a real input per digit is what gives a phone the number pad
      and a paste the whole code at once. The fifth seat is the submit and it
      only exists once all four are in. -->
+<!-- ── 760:74316 · the front door ────────────────────────────────────
+     One code for the whole portfolio, not one per study. It used to be two
+     locks — a row in the menu and a curtain on a card — asking about two
+     case studies; both are gone, and this asks once, at the door, about
+     everything.
+
+     It is a PAGE, not a scrim: its own bar, its own artwork, its own strip of
+     facts along the foot. Nothing is behind it to see through to, because
+     nothing behind it has started yet. -->
 <div class="pgate" id="pinGate" role="dialog" aria-modal="true"
      aria-labelledby="pgTitle" aria-describedby="pgBody">
-  <div class="pgcard">
-    <div class="pghead">
-      <h2 class="pgtitle" id="pgTitle">This one&rsquo;s under NDA</h2>
-      <p class="pgbody" id="pgBody">Wish I could just show you. Send me a note and I&rsquo;ll get you the code.</p>
-    </div>
-    <div class="pgfields">
-      <div class="pgrow" id="pgRow">
-        <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
+
+  <div class="pgtop">
+    <span class="pgmark">Kris Jensson</span>
+    <nav class="pglinks" aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener">Linkedin</a>
+      <i aria-hidden="true">/</i>
+      <a href="mailto:hello@krisjensson.design">Get in touch</a>
+    </nav>
+    <!-- 761:74863 — the phone takes the same two pills every other mobile
+         bar on the site carries, not the written links shrunk -->
+    <span class="navric pgric">
+      <a class="nvic" href="https://www.linkedin.com/in/krisjensson/" target="_blank"
+           rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 13 13" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13 13H10.329V8.45054C10.329 7.20324 9.85499 6.50616 8.86764 6.50616C7.79361 6.50616 7.23248 7.23156 7.23248 8.45054V13H4.65834V4.33333H7.23248V5.50073C7.23248 5.50073 8.00648 4.06855 9.84561 4.06855C11.6839 4.06855 13 5.19112 13 7.51284V13ZM1.58734 3.1985C0.710508 3.1985 0 2.48241 0 1.59924C0 0.716088 0.710508 0 1.58734 0C2.46415 0 3.17425 0.716088 3.17425 1.59924C3.17425 2.48241 2.46415 3.1985 1.58734 3.1985ZM0.25813 13H2.94235V4.33333H0.25813V13Z" fill="currentColor"/></svg></a>
+        <a class="nvic" href="mailto:hello@krisjensson.design"
+           aria-label="Email Kris"><svg viewBox="0 0 16 13" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M0.739258 4.18926C0.739258 2.98164 0.739258 2.37784 0.974275 1.91659C1.181 1.51087 1.51087 1.181 1.91659 0.974275C2.37784 0.739258 2.98164 0.739258 4.18926 0.739258H11.6643C12.8719 0.739258 13.4757 0.739258 13.9369 0.974275C14.3426 1.181 14.6725 1.51087 14.8792 1.91659C15.1143 2.37784 15.1143 2.98164 15.1143 4.18926V8.78926C15.1143 9.99687 15.1143 10.6007 14.8792 11.0619C14.6725 11.4676 14.3426 11.7975 13.9369 12.0042C13.4757 12.2393 12.8719 12.2393 11.6643 12.2393H4.18926C2.98164 12.2393 2.37784 12.2393 1.91659 12.0042C1.51087 11.7975 1.181 11.4676 0.974275 11.0619C0.739258 10.6007 0.739258 9.99687 0.739258 8.78926V4.18926Z" fill="currentColor"/><path d="M0.739258 2.89551L6.60779 7.00348C7.08301 7.33613 7.32062 7.50246 7.57907 7.56689C7.80737 7.62379 8.04615 7.62379 8.27444 7.56689C8.5329 7.50246 8.77051 7.33613 9.24572 7.00348L15.1143 2.89551M4.18926 12.2393H11.6643C12.8719 12.2393 13.4757 12.2393 13.9369 12.0042C14.3426 11.7975 14.6725 11.4676 14.8792 11.0619C15.1143 10.6007 15.1143 9.99687 15.1143 8.78926V4.18926C15.1143 2.98164 15.1143 2.37784 14.8792 1.91659C14.6725 1.51087 14.3426 1.181 13.9369 0.974275C13.4757 0.739258 12.8719 0.739258 11.6643 0.739258H4.18926C2.98164 0.739258 2.37784 0.739258 1.91659 0.974275C1.51087 1.181 1.181 1.51087 0.974275 1.91659C0.739258 2.37784 0.739258 2.98164 0.739258 4.18926V8.78926C0.739258 9.99687 0.739258 10.6007 0.974275 11.0619C1.181 11.4676 1.51087 11.7975 1.91659 12.0042C2.37784 12.2393 2.98164 12.2393 4.18926 12.2393Z" stroke="#E7E7E7" stroke-width="1.47857" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </span>
+  </div>
+
+  <div class="pgstage">
+    <div class="pgcard">
+      <div class="pghead">
+        <h1 class="pgtitle" id="pgTitle">Welcome</h1>
+        <p class="pgbody" id="pgBody">Wish I could just show you. Hit the button below and I&rsquo;ll get you the code.</p>
+      </div>
+      <div class="pgfields">
+        <div class="pgrow" id="pgRow">
+          <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
                maxlength="1" placeholder="0" autocomplete="one-time-code" spellcheck="false"
                aria-label="Passcode, digit 1 of 4">
-        <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
+          <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
                maxlength="1" placeholder="0" autocomplete="off" spellcheck="false"
                aria-label="Passcode, digit 2 of 4">
-        <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
+          <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
                maxlength="1" placeholder="0" autocomplete="off" spellcheck="false"
                aria-label="Passcode, digit 3 of 4">
-        <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
+          <input class="pgin" type="text" inputmode="numeric" pattern="[0-9]*"
                maxlength="1" placeholder="0" autocomplete="off" spellcheck="false"
                aria-label="Passcode, digit 4 of 4">
-        <button class="pggo" id="pgGo" type="button" tabindex="-1"
-                aria-label="Unlock the case study"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6.67 20h26.66m0 0L23.33 10M33.33 20 23.33 30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="pggo" id="pgGo" type="button" tabindex="-1"
+                aria-label="Enter the passcode"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6.67 20h26.66m0 0L23.33 10M33.33 20 23.33 30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <p class="pgerr" id="pgErr" role="status" aria-live="polite"></p>
       </div>
-      <p class="pgerr" id="pgErr" role="status" aria-live="polite"></p>
+      <div class="pgacts">
+        <a class="pgbtn pgcode" id="pgCode"
+           href="mailto:hello@krisjensson.design?subject=Portfolio%20passcode">Get code</a>
+      </div>
     </div>
-    <div class="pgacts">
-      <button class="pgbtn pgback" id="pgBack" type="button">Go back</button>
-      <a class="pgbtn pgcode" id="pgCode"
-         href="mailto:hello@krisjensson.design?subject=Case%20study%20passcode">Get code</a>
-    </div>
+  </div>
+
+  <!-- 761:74749 — six facts and five hairlines, spread across the foot on
+       the desktop; two centred columns of three UNDER their own rules on the
+       phone, which is why the rule is an element here and a border there. -->
+  <div class="pgfacts">
+        <div class="pgfact"><span class="pgfl">Title</span><span class="pgfv">Staff Designer</span></div>
+        <span class="pgfr" aria-hidden="true"></span>
+        <div class="pgfact"><span class="pgfl">Now at</span><span class="pgfv">Venmo</span></div>
+        <span class="pgfr" aria-hidden="true"></span>
+        <div class="pgfact"><span class="pgfl">Worked for</span><span class="pgfv">NFL</span></div>
+        <span class="pgfr" aria-hidden="true"></span>
+        <div class="pgfact"><span class="pgfl">Experience</span><span class="pgfv">8 Years</span></div>
+        <span class="pgfr" aria-hidden="true"></span>
+        <div class="pgfact"><span class="pgfl">Location</span><span class="pgfv">San Francisco</span></div>
+        <span class="pgfr" aria-hidden="true"></span>
+        <div class="pgfact"><span class="pgfl">Love for</span><span class="pgfv">Design &amp; Code</span></div>
   </div>
 </div>
 
@@ -8760,7 +8932,6 @@
       /* the button is the only control that has to be reachable to get back
          out, and it is the same button either way now */
       if(!v){
-        if(typeof window.__pinClose==='function') window.__pinClose();
         if(viaKey) dots.focus({preventScroll:true});
       }
     }
@@ -9578,6 +9749,10 @@
       if(push) history.replaceState(null,'', '#'+name);
     }
     window.__goTo=goTo;
+    /* A deep link routes at parse time and lands while the door is still up,
+       so the arrival is over before anyone sees it. This replays whatever
+       page is on — the door calls it once the code is in. */
+    window.__land=function(){ playLanding(pages[current]); };
 
     /* The stops carry their own destination. Reading the LABEL was fine while
        the labels were the page names; this design calls the work page "Home",
@@ -9595,14 +9770,8 @@
 
     /* ── the passcode, now a scrim — 593:47962 / 593:48032 / 593:48112 ─
        The field used to live inside the menu row. It does not any more:
-       a locked row raises the full-screen gate instead, and so does the
-       Volvo card on the rail, so there is one place that asks and one
-       place that answers. Everything about the gate lives in its own
-       block further down; this only remembers what has been opened. */
-    const opened=new Set();
-    window.__npUnlocked=k=>opened.has(k) ||
-      (typeof window.__pinOpen==='function' && window.__pinOpen(k));
-
+       ONE door now, at the front, and it is answered before any of this
+       runs — so a row is just a row and a card is just a card. */
     /* the case-study cards in the panel are the way in */
     document.querySelectorAll('.nprow[data-page]').forEach(c=>{
       /* role=link on a div, so the keyboard has to be wired by hand - a
@@ -9617,11 +9786,6 @@
         /* Venmo is not shipped. It hovers like the rest - that is the whole
            point of leaving it in the list - but it does not go anywhere. */
         if(c.hasAttribute('data-soon')) return;
-        /* a locked study asks first, and the gate is where it asks */
-        if(c.hasAttribute('data-lock') && !window.__npUnlocked(c.dataset.page)){
-          if(typeof window.__pinAsk==='function') window.__pinAsk(c.dataset.page,c);
-          return;
-        }
         if(typeof window.__navOpen==='function') window.__navOpen(false);
         goTo(c.dataset.page,true);
       });
@@ -9639,15 +9803,20 @@
       c.tabIndex=0;
       c.setAttribute('role','link');
       c.setAttribute('aria-label','Read the '+name.trim()+' case study');
-      /* Volvo is behind a passcode. The gate answers for it — if it takes
-         the click, the card does not route. Every other card is unchanged. */
-      const open=e=>{ e.preventDefault();
-        if(typeof window.__cardGate==='function' && window.__cardGate(key,c)) return;
-        goTo(key,true); };
+      const open=e=>{ e.preventDefault(); goTo(key,true); };
       c.addEventListener('click', open);
       c.addEventListener('keydown', e=>{
         if(e.key==='Enter'||e.key===' '||e.key==='Spacebar') open(e);
       });
+    });
+
+    /* the NFL card's own VIEW WORK. It used to raise the gate through
+       data-gate; with the lock gone it is a button with a destination and
+       nothing was left to hear it. */
+    document.querySelectorAll('.card-cta[data-page]').forEach(b=>{
+      const key=b.dataset.page;
+      if(!pages[key]) return;
+      b.addEventListener('click',e=>{ e.preventDefault(); goTo(key,true); });
     });
   })();
 
@@ -11128,7 +11297,6 @@
        putting a 130-wide pill over the copy would cover the copy. */
     function playCard(card){
       /* nothing runs behind the curtain */
-      if(card.classList.contains('locked')){ stopCard(); return; }
       if(live===card) return;
       stopCard();
       live=card;
@@ -11161,12 +11329,8 @@
       const card=media.closest('.rcard');
       /* the curtain is up: the pointer goes back to being a pointer so the
          field underneath can actually be clicked */
-      if(card && card.classList.contains('locked')){ hideChip(); return; }
       if(host===media) return;
       host=media;
-      chip.classList.toggle('locked',
-        !!(card && card.dataset.page==='volvo' && !document.documentElement
-             .classList.contains('volvo-open')));
       chip.classList.add('live'); root.classList.add('chip');
       ink();
     }
@@ -11193,19 +11357,34 @@
     window.__railHideChip=hideChip;
   })();
 
-  /* ── the passcode gate — 593:47962 / 593:48032 / 593:48112 ──────────
-     Four seats and a fifth that only appears once the four are full. Real
-     inputs, one per digit, because that is what hands a phone the number
-     pad and what lets a pasted code land in one go.
+  /* ── the front door — 760:74316 ────────────────────────────────────
+     Four seats, real inputs, one per digit — which is what hands a phone the
+     number pad and what lets a pasted code land in one go.
 
-     It answers for everything now: a locked row in the menu, and the Volvo
-     card on the rail, which used to raise a curtain over its own picture
-     and ask there. Both call __pinAsk with the page they wanted; the gate
-     remembers what it has opened so it never asks for the same study twice
-     in a session, and the router reads that through __pinOpen. */
+     It answers ONCE, for the whole portfolio. It used to answer per study,
+     which meant remembering which ones had been opened and asking again for
+     the next; there is nothing to remember here except whether the door is
+     open, and that is one flag.
+
+     The submit is a FIFTH SEAT that only appears once the four are full: the
+     row grows into it rather than the digits shifting sideways to make room,
+     and it goes again the moment the code is refused, because a row that is
+     wrong has nothing to submit. A pasted code skips it — being made to press
+     an arrow after pasting the thing is a wasted step.
+
+     There is no way OUT, though, and none is drawn. Behind the door is not a
+     page you can go back to; it is a site that has not started. Escape does
+     nothing, the ground is not a dismiss, and GET CODE is a mailto rather
+     than a bypass. */
   (function(){
-    const CODE='2491';
-    const ERR='Not quite, give it another go';
+    const CODE='1431';
+    const KEY='kj.door';
+    /* The first refusal is three words — the shake has already said the rest,
+       and somebody who fat-fingered a digit does not need to be sent to their
+       email about it. The second one assumes they do not have the code, and
+       says where to get it. */
+    const ERR1='That’s not it.';
+    const ERR2='That’s not it — hit Get code below.';
     const gate=document.getElementById('pinGate');
     if(!gate) return;
     const root=document.documentElement;
@@ -11213,108 +11392,74 @@
     const ins=[...row.querySelectorAll('.pgin')];
     const go=document.getElementById('pgGo');
     const err=document.getElementById('pgErr');
-    const back=document.getElementById('pgBack');
-    const opened=new Set();
-    let target=null, opener=null;
+    const code=document.getElementById('pgCode');
+    let misses=0;
 
     const val=()=>ins.map(i=>i.value).join('');
     /* lit is: anything typed, plus the seat you are about to type into.
-       593:47962 draws exactly that — field one white, two through four
-       grey, before a single key has been pressed. */
+       760:74323 draws exactly that — field one white, two through four grey,
+       before a single key has been pressed. */
     function paint(){
-      const v=val(), n=v.replace(/\s/g,'').length;
+      const n=val().replace(/\s/g,'').length;
       ins.forEach((i,k)=>i.classList.toggle('on', !!i.value || k===n));
+      /* the arrow is a FIFTH SEAT that only exists once the four are full —
+         the row grows into it rather than the digits shifting to make room */
       const full=ins.every(i=>!!i.value);
       const bad=row.classList.contains('err');
       row.classList.toggle('ready', full && !bad);
       go.tabIndex=(full && !bad)?0:-1;
     }
-    function clear(){
-      ins.forEach(i=>{ i.value=''; i.classList.remove('on'); });
-      row.classList.remove('err','ready');
-      err.textContent='';
-      paint();
-    }
-    /* 593:48112 draws the refused row emptied, not still holding the four
-       digits that failed — so the reject clears the seats and puts the
-       caret back in the first one. Otherwise the arrow has taken focus and
-       the next keystroke goes nowhere. */
+    /* the refused row is emptied, not left holding the four that failed, and
+       the caret goes back to the first seat */
     function fail(){
       ins.forEach(i=>{ i.value=''; i.classList.remove('on'); });
       row.classList.add('err'); row.classList.remove('ready');
       go.tabIndex=-1;
-      err.textContent=ERR;
-      /* off, reflow, on — otherwise a second wrong code re-adds a class the
-         element already has and the animation never restarts */
+      err.textContent=(++misses>1)?ERR2:ERR1;
+      if(misses>1 && code){
+        code.classList.remove('lit'); void code.offsetWidth;
+        code.classList.add('lit');
+        setTimeout(()=>code.classList.remove('lit'),1400);
+      }
+      /* off, reflow, on — a second wrong code re-adds a class the element
+         already has, and the animation would never restart */
       row.classList.remove('no'); void row.offsetWidth; row.classList.add('no');
       ins[0].classList.add('on');
       ins[0].focus({preventScroll:true});
     }
-    /* and it clears the moment you touch the row again */
     function unfail(){
       if(!row.classList.contains('err')) return;
       row.classList.remove('err','no');
       err.textContent='';
       paint();
     }
+
+    /* Opening spends the queue the bootstrap has been filling: the loader's
+       letters, and — if they arrived on a deep link — that page's own landing,
+       which routed at parse time and would otherwise have been over before
+       anybody saw it. The gate's own fade runs across the same black, so the
+       hand-off is a dissolve rather than a cut. */
+    function open(){
+      try{ localStorage.setItem(KEY,'open'); }catch(e){}
+      window.__doorOpen=true;
+      /* the site starts NOW, so the loader's budget starts now too */
+      window.__t0=performance.now();
+      root.classList.remove('pin-open','door-shut');
+      gate.setAttribute('aria-hidden','true');
+      gate.inert=true;
+      const q=window.__doorQ||[];
+      window.__doorQ=[];
+      q.forEach(fn=>{ try{ fn(); }catch(e){} });
+      if(location.hash.slice(1) && typeof window.__land==='function'){
+        try{ window.__land(); }catch(e){}
+      }
+    }
     function submit(){
       if(val()!==CODE){ fail(); return; }
-      const k=target;
-      if(k) opened.add(k);
-      close(false);
-      if(typeof window.__navOpen==='function') window.__navOpen(false);
-      if(k && typeof window.__goTo==='function') window.__goTo(k);
+      open();
     }
-    function open(page,from){
-      if(page && opened.has(page)) return false;
-      target=page||null;
-      opener=from||document.activeElement;
-      clear();
-      if(typeof window.__railHideChip==='function') window.__railHideChip();
-      root.classList.add('pin-open');
-      /* The focus has to happen INSIDE the tap. iOS only raises the keyboard
-         for a programmatic focus that runs in the same task as the gesture
-         that asked for it — a setTimeout, a rAF, or anything after an await
-         has already left the gesture behind, and the field lights up with no
-         keypad under it. That is the double tap: the first one opens the
-         gate, the second one is the tap the keyboard actually wanted.
 
-         Two things have to be true first. The gate cannot be visibility:
-         hidden at the moment of the call, because a hidden element refuses
-         focus outright — so the class goes on first. And the style has to
-         have been recalculated by then, which adding a class alone does not
-         force, so the offsetWidth read flushes it. preventScroll keeps the
-         page from jumping to the field while the layer is still transparent,
-         which is what the old delay was really protecting against. */
-      void gate.offsetWidth;
-      try{ ins[0].focus({preventScroll:true}); }catch(_){}
-      return true;
-    }
-    function close(restore){
-      if(!root.classList.contains('pin-open')) return;
-      root.classList.remove('pin-open');
-      clear(); target=null;
-      if(restore!==false && opener && opener.focus) opener.focus({preventScroll:true});
-      opener=null;
-    }
-    window.__pinAsk=open;
-    window.__pinOpen=k=>opened.has(k);
-
-    /* A card button carrying data-gate asks the same question the menu asks.
-       Already answered this session, it just goes — the gate never asks twice
-       for the same study. */
-    document.querySelectorAll('[data-gate]').forEach(btn=>{
-      const key=btn.getAttribute('data-gate');
-      btn.addEventListener('click', e=>{
-        e.preventDefault();
-        if(opened.has(key)){
-          if(typeof window.__goTo==='function') window.__goTo(key);
-          return;
-        }
-        open(key, btn);
-      });
-    });
-    window.__pinClose=close;
+    go.addEventListener('click',e=>{ e.preventDefault(); submit(); });
 
     ins.forEach((inp,n)=>{
       inp.addEventListener('input',()=>{
@@ -11334,8 +11479,7 @@
         if(e.key==='Enter'){ e.preventDefault(); if(ins.every(i=>!!i.value)) submit(); }
       });
       inp.addEventListener('focus',paint);
-      /* a pasted code fills the row and goes straight in — being made to
-         press an arrow after pasting the thing is a wasted step */
+      /* a pasted code fills the row and goes straight in */
       inp.addEventListener('paste',e=>{
         const t=((e.clipboardData||window.clipboardData).getData('text')||'');
         const d=(t.match(/\d/g)||[]).join('').slice(0,4);
@@ -11344,21 +11488,16 @@
         ins.forEach((x,i)=>x.value=d[i]||'');
         ins[Math.min(d.length,3)].focus({preventScroll:true});
         paint();
+        /* a pasted code fills the row and goes straight in — being made to
+           press an arrow after pasting the thing is a wasted step */
         if(d.length===4) setTimeout(submit,220);
       });
     });
 
-    go.addEventListener('click',e=>{ e.preventDefault(); submit(); });
-    back.addEventListener('click',e=>{ e.preventDefault(); close(); });
-    /* the scrim itself is a way out; the card inside it is not */
-    gate.addEventListener('click',e=>{ if(e.target===gate) close(); });
-
+    /* aria-modal only tells a screen reader; the tab ring has to be kept
+       inside by hand or the first Tab lands on a site nobody has paid for */
     addEventListener('keydown',e=>{
-      if(!root.classList.contains('pin-open')) return;
-      if(e.key==='Escape'){ e.preventDefault(); close(); return; }
-      if(e.key!=='Tab') return;
-      /* aria-modal only tells a screen reader; the tab ring has to be kept
-         inside by hand, or the first Tab lands on the page behind it */
+      if(!root.classList.contains('pin-open') || e.key!=='Tab') return;
       const f=[...gate.querySelectorAll('input,button,a[href]')]
                 .filter(el=>el.tabIndex>=0 && el.offsetWidth>0);
       if(!f.length) return;
@@ -11367,31 +11506,16 @@
       else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
     },true);
 
-    /* WHAT IS LOCKED. Both studies behind the code, in one place, so a card
-       and a menu row can never disagree about which of them is shut. */
-    const LOCKED=new Set(['volvo','nfl']);
-
-    /* the rail asks the same question. The card used to answer it itself;
-       now it hands the page over and stops routing until the gate says so. */
-    window.__cardGate=function(key,card){
-      if(!LOCKED.has(key) || opened.has(key)) return false;
-      if(typeof window.__railHideChip==='function') window.__railHideChip();
-      const media=card && card.querySelector('.gmedia');
-      const v=media && media.querySelector('video');
-      if(v){ media.classList.remove('playing'); v.pause();
-             try{ v.currentTime=0; }catch(_){} }
-      open(key,card);
-      return true;
-    };
-    /* the code was accepted somewhere else — Volvo is open from here on */
-    if(typeof window.__goTo==='function'){
-      const g=window.__goTo;
-      window.__goTo=function(k){
-        if(LOCKED.has(k)){ opened.add(k); root.classList.add(k+'-open'); }
-        return g.apply(this,arguments);
-      };
+    if(root.classList.contains('pin-open')){
+      paint();
+      /* not inside a gesture here — this is the page arriving, not a tap, so
+         a phone will not raise its keypad and should not be asked to */
+      addEventListener('load',()=>{ try{ ins[0].focus({preventScroll:true}); }catch(e){} },{once:true});
+    }else{
+      gate.setAttribute('aria-hidden','true'); gate.inert=true;
     }
   })();
+
   /* ── impact metric count-up ─────────────────────────────────────────
      Quick and eased: 760ms on an easeOutQuint, so it covers most of the range
      immediately and drifts the last few units into place. The turn is 80ms —
@@ -13379,7 +13503,13 @@
     /* The last letter must have finished by the time the budget runs out, so
        the SPREAD is what flexes — not the per-letter duration. Squeezing the
        letters themselves would make each one snap. */
-    const spread=Math.max(240, LOAD_CAP-LOAD_LIFT-LOAD_HOLD-LM_LET-performance.now());
+    /* The budget is measured from the moment the site was allowed to start,
+       which is not always page load: behind the door it is the moment the
+       code landed. Without the offset, somebody who took twenty seconds to
+       type would open the door onto a loader that had already spent its
+       whole allowance and compressed itself to the 240 floor. */
+    const spent=performance.now()-(window.__t0||0);
+    const spread=Math.max(240, LOAD_CAP-LOAD_LIFT-LOAD_HOLD-LM_LET-spent);
     lmark.style.setProperty('--lm-let',LM_LET+'ms');
     lmark.style.setProperty('--lm-blur',LM_BLUR+'ms');
     lmark.style.setProperty('--lm-step',(spread/n)+'ms');
@@ -13417,12 +13547,19 @@
     setTimeout(finish, spread+LM_LET+LOAD_HOLD);
     /* hard stop. However the frames fall, the black is on its way out by the
        cap minus the lift — the cap is a promise, not an average. */
-    setTimeout(finish, Math.max(0, LOAD_CAP-LOAD_LIFT-performance.now()));
+    setTimeout(finish, Math.max(0, LOAD_CAP-LOAD_LIFT-spent));
   }
 
   /* wait for the face before measuring anything — the reveal's budget is
      spent against the clock, and a late font would spend it invisibly */
-  (document.fonts?.ready ?? Promise.resolve()).then(runLoader);
+  /* The loader is the site ARRIVING, and nothing has arrived until the door
+     is answered. Held rather than run, so the code landing is what starts the
+     letters — the door opens onto the arrival instead of onto a page that
+     finished arriving while somebody was still typing. */
+  (document.fonts?.ready ?? Promise.resolve()).then(function(){
+    if(typeof window.__doorWait==='function') window.__doorWait(runLoader);
+    else runLoader();
+  });
 
   /* ── how tall the headline actually is ───────────────────────────────
      One number, written once, so the byline can stand a stated 64 above it
