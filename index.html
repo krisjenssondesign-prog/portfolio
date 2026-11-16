@@ -40,6 +40,23 @@
   :root{
     --font-display:'Inter',-apple-system,'Helvetica Neue',sans-serif;  /* headline · KRIS */
     --font-ui:'Inter',-apple-system,'Helvetica Neue',sans-serif;      /* links · byline · nav */
+    /* ── the bar, stated once ─────────────────────────────────────────
+       Seven bars had grown seven settings: 900 on −4% here, 700 on −2%
+       there, three of them cap-trimmed and four not, and links on −4% beside
+       links on −2%. A mark that is not trimmed cannot share a centre line
+       with one that is, which is why nothing lined up.
+
+       This is the menu header's setting — 20 Bold on −2%, uppercase, its box
+       trimmed to its cap — and every bar on the site now reads it from here.
+       The INK is not in it: that stays --bar-ink, set by the section the bar
+       is standing in, so one setting still wears each page's own colour. */
+    --mark-size:20px;
+    --mark-weight:700;
+    --mark-track:-.02em;
+    --barlink-size:16px;
+    --barlink-track:-.02em;
+    --barlink-gap:16px;
+
     --track:-.06em;                 /* -11.52@192 · -1.44@24 · -1.32@22 · -1.08@18 · -0.96@16 */
     --ink:#1A1A1A;
     /* the named styles in 97:3173 */
@@ -287,8 +304,13 @@
   .topbar{position:absolute;left:var(--m);right:var(--m);top:var(--m);height:22px;
           display:flex;justify-content:space-between;align-items:center;
           letter-spacing:var(--track);line-height:1;white-space:nowrap}
-  .brand{position:relative;font-size:24px;font-weight:900;
-         letter-spacing:-.04em;cursor:pointer}
+  .brand{position:relative;
+         font-family:var(--font-ui);font-size:var(--mark-size);
+         font-weight:var(--mark-weight);line-height:1.45;
+         letter-spacing:var(--mark-track);text-transform:uppercase;
+         color:var(--bar-ink);cursor:pointer;
+         text-box:trim-both cap alphabetic;
+         text-box-trim:trim-both;text-box-edge:cap alphabetic}
   /* KRIS at rest; the surname opens beside it on hover and on keyboard focus.
      Width, not opacity alone — a reserved box would leave a hole after the
      mark at rest, and 0 to a measured width is the only way the reveal stops
@@ -335,9 +357,10 @@
      there is no offset left to get wrong. */
   .brand .face{text-box-trim:none;text-box-edge:auto;text-box:normal;
                line-height:inherit}
-  .navr{display:flex;gap:16px;align-items:center;
-        font-family:var(--font-ui);font-size:16px;font-weight:500;
-        letter-spacing:-.04em;text-transform:uppercase}
+  .navr{display:flex;gap:var(--barlink-gap);align-items:center;
+        font-family:var(--font-ui);font-size:var(--barlink-size);
+        font-weight:500;line-height:1;
+        letter-spacing:var(--barlink-track);text-transform:uppercase}
   .navr a{color:inherit}
   .navr .sep{color:rgba(0,0,0,.25);letter-spacing:-.06em;text-transform:none}
   /* 616:50310 — the phone's top bar trades the two text links for the same
@@ -1218,14 +1241,11 @@
      Both are cap-trimmed, so their boxes ARE their cap heights (14 and 12)
      and the drawn 41 / 40 tops are what the margins set. */
   .cs .cstop{height:60px;align-items:center;margin-top:16px}
-  .cs .cstop .brand{font-family:var(--font-ui);font-size:24px;font-weight:700;
-        line-height:1.45;letter-spacing:-.02em;color:var(--bar-ink);
-        text-transform:uppercase;
-        text-box:trim-both cap alphabetic;
-        text-box-trim:trim-both;text-box-edge:cap alphabetic}
-  .cs .cstop .rzlinks{gap:16px;font-size:16px;font-weight:500;
-        line-height:1;letter-spacing:0;text-transform:uppercase;
-        margin-top:-1px;color:var(--bar-ink)}
+  /* nothing left to restate — .brand is the setting and --bar-ink is the
+     ink. The study bar used to carry its own copy of both. */
+  /* the -1px nudge here was faking a centre line that a cap-trimmed box now
+     gives for nothing, and the local font sizes are the tokens' job */
+  .cs .cstop .rzlinks{color:var(--bar-ink)}
   .cs .cstop .rzlinks a{color:var(--bar-ink);
         text-box:trim-both cap alphabetic;
         text-box-trim:trim-both;text-box-edge:cap alphabetic;
@@ -1792,9 +1812,10 @@
      the wordmark paints Text Dark 1 on Surface Dark and disappears. */
   /* nothing to override any more - the wordmark takes --bar-ink, and the
      section declares which one that is. */
-  .abr{display:flex;align-items:center;gap:16px;
-       font-family:var(--font-ui);font-size:16px;font-weight:500;
-       letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+  .abr{display:flex;align-items:center;gap:var(--barlink-gap);
+       font-family:var(--font-ui);font-size:var(--barlink-size);
+       font-weight:500;line-height:1;
+       letter-spacing:var(--barlink-track);text-transform:uppercase}
   .abr .ablink{color:var(--bar-ink)}
   .abr .sep{color:var(--bar-sep);letter-spacing:-.06em;text-transform:none}
   /* Same as every other bar on the site: words on the desktop, the two 40px
@@ -2785,9 +2806,11 @@
          margin:var(--m) var(--m) 0;height:22px;
          line-height:1;white-space:nowrap}
   .rztop .brand{color:#000}
-  .rzlinks{display:flex;align-items:center;gap:16px;
-           font-family:var(--font-ui);font-size:16px;font-weight:500;
-           letter-spacing:-.04em;text-transform:uppercase;color:#000}
+  .rzlinks{display:flex;align-items:center;gap:var(--barlink-gap);
+           font-family:var(--font-ui);font-size:var(--barlink-size);
+           font-weight:500;line-height:1;
+           letter-spacing:var(--barlink-track);text-transform:uppercase;
+           color:var(--bar-ink)}
   .rzlinks .sep{color:var(--bar-sep);letter-spacing:-.06em;text-transform:none}
 
   /* 132:4589 — 192 Black on the cap box, centred on the 1360 guides */
@@ -2895,13 +2918,16 @@
          display:flex;align-items:center;justify-content:space-between;
          margin:16px var(--m) 0;height:60px;
          letter-spacing:var(--track);line-height:1;white-space:nowrap}
-  /* 521:37680 - the same wordmark as every other page: 20 Bold on -2%,
-     not 22 at 800 on -4%. */
-  .gwtop .brand{color:var(--bar-ink);font-size:24px;font-weight:700;
-                letter-spacing:-.02em;text-transform:uppercase}
-  .gwlinks{display:flex;gap:16px;align-items:center;
-           font-family:var(--font-ui);font-size:16px;font-weight:500;
-           letter-spacing:0;text-transform:uppercase;color:var(--bar-ink)}
+  /* 521:37680 - the same wordmark as every other page: 20 Bold on -2%, not
+     22 at 800 on -4%. It is stated nowhere here on purpose - the mark reads
+     from --mark-size/-weight/-track like every other bar, and its colour
+     from this page's --bar-ink. A local font-size was the one thing holding
+     this bar off the shared line. */
+  .gwlinks{display:flex;gap:var(--barlink-gap);align-items:center;
+           font-family:var(--font-ui);font-size:var(--barlink-size);
+           font-weight:500;line-height:1;
+           letter-spacing:var(--barlink-track);text-transform:uppercase;
+           color:var(--bar-ink)}
   .gwlinks a{color:inherit}
   .gwlinks .sep{color:var(--bar-sep);letter-spacing:-.06em;text-transform:none}
 
@@ -4663,7 +4689,16 @@
      phone bar does — the same two 40px icon pills, LinkedIn and mail — so the
      case-study bars and the home bar are one treatment instead of two. */
   .cstop .csic{margin-left:0}
+  /* 474:65960 — a study bar carries ONE way to reach me, and it is the one
+     that reaches me. LinkedIn is on every other bar and in every footer; a
+     second copy of it here was the only thing standing between the wordmark
+     and the point. The separator goes with it — a slash with nothing on its
+     left is punctuation waiting for a word. */
+  .cs .cstop .rzlinks > a:nth-of-type(1),
+  .cs .cstop .rzlinks > .sep{display:none}
   @media (max-width:1080px){
+    /* the phone has neither word — it has the two pills the frame draws,
+       and both of them stay */
     .cstop .rzlinks > a,
     .cstop .rzlinks > .sep{display:none}
     .cstop .rzlinks{gap:8px}
@@ -5308,13 +5343,15 @@
             background-color:transparent;      /* see .veil — the sampler */
             background-image:linear-gradient(var(--w-sur),var(--w-sur));
             display:flex;flex-direction:column;align-items:stretch;
-            /* THE HEAD STANDS WHERE THE MARK ALWAYS STANDS. 67 is the hero
-               wordmark's own cap top at 1440, measured, so opening the sheet
-               does not move the line the eye is already reading — it swaps
-               what it says. It was 118, which dropped it a row and a half
-               below the bar and read as a jump. Both are cap boxes, so the two
-               tops are one number and no leading has to be reasoned about. */
-            padding:calc(67px + var(--safe-t)) 40px var(--safe-b);
+            /* THE HEAD STANDS WHERE THE MARK ALWAYS STANDS — and it stands
+               there by being the same ROW, not by being handed a number that
+               happens to land on it. Every bar on the site is 16 down and 60
+               tall with its contents centred, which puts everything on 46;
+               the head is now that row too. 67 was the hero mark's measured
+               cap top back when the mark was 24, and it went stale the moment
+               the mark did: the head sat on 74 while the pill beside it sat
+               on 46, which is the 28 you could see. */
+            padding:calc(16px + var(--safe-t)) 40px var(--safe-b);
             opacity:0;pointer-events:none;
             /* visibility, not just opacity. A full-screen fixed sheet holding
                56px type is one compositing bug away from painting over the
@@ -5337,12 +5374,16 @@
 
      The phone still draws its own cross at the right of this line, because
      the bar is not on screen down there. */
-  .nphead{width:100%;height:14px;flex:none;
+  .nphead{width:100%;height:60px;flex:none;
           display:flex;align-items:center;justify-content:space-between}
   /* 547:42869 — 20 Bold, -2%, 8 apart, the slash a step back */
+  /* the one bar that keeps a second half. KRIS and the slash step back to
+     Text Light 2 so the LABEL is what reads — which is only true here,
+     because only here is there something after it. */
   .npmark{margin:0;display:flex;align-items:center;gap:8px;
-          font-family:var(--font-ui);font-size:20px;font-weight:700;
-          line-height:1.45;letter-spacing:-.02em;text-transform:uppercase;
+          font-family:var(--font-ui);font-size:var(--mark-size);
+          font-weight:var(--mark-weight);line-height:1.45;
+          letter-spacing:var(--mark-track);text-transform:uppercase;
           color:#F8F8F8;white-space:nowrap}
   /* KRIS leads, the slash steps back, CASE STUDIES carries the line */
   .npmark .npk,.npmark i{font-weight:700;color:var(--w-2)}
@@ -5352,9 +5393,11 @@
   /* the two links live on the head's own line rather than in a footer under
      a list that is taller than the sheet — the head is the only row here
      that is always on screen */
-  .npact{display:flex;align-items:center;gap:12px;
-         font-family:var(--font-ui);font-size:16px;font-weight:500;
-         letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+  .npact{display:flex;align-items:center;gap:var(--barlink-gap);
+         font-family:var(--font-ui);font-size:var(--barlink-size);
+         font-weight:500;line-height:1;
+         letter-spacing:var(--barlink-track);text-transform:uppercase;
+         white-space:nowrap}
   .npact .npl{color:var(--w-2);transition:color .3s ease}
   .npact .npl:hover{color:var(--w-1)}
   .npact .npsl{font-style:normal;color:#515151}
@@ -5389,7 +5432,9 @@
     html.nav-open .nprow{animation:none} }
 
   /* 561:43823 — the list opens on 96 and runs the full 1360 */
-  .npfit{width:100%;flex:1 1 auto;min-height:0;margin-top:40px;
+  /* 45, not 40: the head grew from a 14 cap box to the bar's own 60 row, so
+     the list gives back what the row took to keep its own top where it was */
+  .npfit{width:100%;flex:1 1 auto;min-height:0;margin-top:45px;
          overflow-y:auto;overflow-x:clip;scrollbar-width:none}
   .npfit::-webkit-scrollbar{display:none}
   .nplist{position:relative;width:100%;padding-bottom:40px}
@@ -5566,7 +5611,13 @@
     /* the head sits 12 from the edge and the rows 20 — 597:48410 against
        597:48910 — so the head reaches back out by the difference */
     .nphead{height:20px;margin:0 -8px}
-    .npmark{font-size:20px;gap:8px}
+    .npmark{gap:8px}
+    /* and the head carries ONLY the mark and that cross. The two written
+       links were never drawn here and were never hidden either: mark to 212,
+       links to 412 and the cross from 412 to 432 on a 393 screen, which put
+       the only way out of the sheet off the side of it. They are in the
+       panel's own footer four rows down, so nothing is lost by it. */
+    .npact{display:none}
     /* 595:48386 draws no bar at all — the phone's is at the BOTTOM of the
        screen, which is the worst place for it under a full-height sheet, so
        it still leaves on open and the head carries a cross of its own. The
@@ -5892,14 +5943,18 @@
        moment you scroll up. One property, one clock, on the compositor. */
 
     /* 521:37680 — the pair sits at the right, uppercase, 16 apart, and its
-       ink is the surface's, not a hard hex */
-    .navr{gap:16px;font-size:16px;font-weight:500;letter-spacing:0;
+       ink is the surface's, not a hard hex. The three numbers come from the
+       tokens; this rule exists for the INK, which is the only thing about a
+       bar that is allowed to differ from another bar. */
+    .navr{gap:var(--barlink-gap);font-size:var(--barlink-size);font-weight:500;
+          letter-spacing:var(--barlink-track);line-height:1;
           text-transform:uppercase;color:var(--bar-ink)}
     .navr .sep{letter-spacing:-.06em;color:var(--bar-sep);
           text-transform:none;font-weight:500}
 
-    /* 521:37680 — Saans Bold 20 on -2%, in the surface's ink */
-    .brand{font-family:var(--font-ui);font-weight:700;letter-spacing:-.02em;
+    /* 521:37680 — the mark, from the tokens, in the surface's ink */
+    .brand{font-family:var(--font-ui);font-size:var(--mark-size);
+           font-weight:var(--mark-weight);letter-spacing:var(--mark-track);
            line-height:1.45;color:var(--bar-ink);text-transform:uppercase;
            text-box:trim-both cap alphabetic;
            text-box-trim:trim-both;text-box-edge:cap alphabetic}
@@ -6168,8 +6223,9 @@
     .topbar{top:calc(39px + var(--safe-t));height:40px}
     /* the surname used to be forced open below 1080 — the mark is KRIS at
        every width now, and the reveal is the only thing that opens it */
-    .brand{font-family:var(--font-ui);font-size:24px;font-weight:700;
-           letter-spacing:-.02em;line-height:1.45;text-transform:uppercase}
+    /* the phone frames draw the mark at 24 — the one number that is not the
+       desktop's, so it is the only one restated */
+    .brand{--mark-size:24px}
     .navr > a.u,.navr > .sep{display:none}
     /* the 40 is STATED. Left to hug, the row resolved to 35 — the brand's own
        line box — and the two pills hung 2.5 below the bar they sit in. */
@@ -6827,7 +6883,7 @@
        Containers Dark with the glyph in Text Light 1 — the light pills are
        the light surface's. */
     .cs .cstop{margin:24px auto 0;width:100%;padding-inline:20px;height:48px}
-    .cs .cstop .brand{font-size:24px}
+    .cs .cstop .brand{--mark-size:24px}
     .cs .cstop .rzlinks{gap:8px}
     .cs .navric{height:48px;gap:8px}
     .cs .nvic{width:48px;height:48px;
@@ -7755,7 +7811,7 @@ if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-s
 <main class="page" id="pgResume" data-page="resume" hidden>
   <section  data-surface="dark" class="ab">
     <div class="abbar">
-      <span class="brand ab-brand">KRIS JENSSON</span>
+      <span class="brand ab-brand">KRIS</span>
       <nav class="abr">
         <a href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener" class="ablink">Linkedin</a>
         <span class="sep">/</span>
@@ -7796,7 +7852,7 @@ if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-s
        away: data-parked is display:none, the device the Kudos section uses. -->
   <section  data-surface="dark" class="gw" data-parked>
     <div class="gwtop">
-      <span class="brand u"><span class="txt">Kris Jensson</span></span>
+      <span class="brand u"><span class="txt">Kris</span></span>
       <nav class="gwlinks">
         <a class="u" href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener">Linkedin</a>
         <span class="sep">/</span>
@@ -7914,7 +7970,7 @@ if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-s
     <!-- 474:65930 / 474:65960 — the wordmark is the full name now, the right
          side is one link, and the rule under them is gone. -->
     <div class="cstop">
-      <span class="brand">Kris Jensson</span>
+      <span class="brand">Kris</span>
       <nav class="rzlinks">
         <a href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener">Linkedin</a>
         <span class="sep">/</span>
@@ -8254,7 +8310,7 @@ if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-s
 <main class="page" id="pgVolvo" data-page="volvo" data-logo="volvo" hidden>
   <section  data-surface="dark" class="cs">
     <div class="cstop">
-      <span class="brand">Kris Jensson</span>
+      <span class="brand">Kris</span>
       <nav class="rzlinks">
         <a href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener">Linkedin</a>
         <span class="sep">/</span>
@@ -8348,7 +8404,7 @@ if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-s
 <main class="page" id="pgNfl" data-page="nfl" data-logo="nfl" hidden>
   <section  data-surface="dark" class="cs">
     <div class="cstop">
-      <span class="brand">Kris Jensson</span>
+      <span class="brand">Kris</span>
       <nav class="rzlinks">
         <a href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener">Linkedin</a>
         <span class="sep">/</span>
@@ -8432,7 +8488,7 @@ if(!window.__doorOpen) document.documentElement.classList.add('pin-open','door-s
 <main class="page" id="pgEts" data-page="ets" data-logo="ets" hidden>
   <section  data-surface="dark" class="cs">
     <div class="cstop">
-      <span class="brand">Kris Jensson</span>
+      <span class="brand">Kris</span>
       <nav class="rzlinks">
         <a href="https://www.linkedin.com/in/krisjensson/" target="_blank" rel="noopener">Linkedin</a>
         <span class="sep">/</span>
