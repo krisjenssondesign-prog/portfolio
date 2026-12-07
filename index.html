@@ -1162,8 +1162,9 @@
        study, not just the black one. */
     #pgJbl .cs,#pgJbl .pw,#pgJbl .fd,
     #pgNfl .cs,#pgNfl .pw,#pgNfl .fd,
-    #pgEts .cs,#pgEts .pw{position:relative;z-index:2}
-    #pgJbl .nu,#pgNfl .nu,#pgEts .nu{position:sticky;bottom:0;z-index:1}
+    #pgEts .cs,#pgEts .pw,
+    #pgVolvo .cs,#pgVolvo .pw{position:relative;z-index:2}
+    #pgJbl .nu,#pgNfl .nu,#pgEts .nu,#pgVolvo .nu{position:sticky;bottom:0;z-index:1}
   }
 
   /* ── 465:19037 · JBL testimonial ─────────────────────────────────────
@@ -1246,6 +1247,24 @@
          column-gap:calc(40 / 1178 * 100%);row-gap:24px}
   .etartt{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden}
   .etartt img{width:100%;height:100%;display:block;object-fit:cover}
+  /* ── 809:53014 · Volvo ─────────────────────────────────────────────── */
+  .vocopy{margin-top:40px;flex:none;width:100%}
+  .vostk{flex:1 1 auto;min-width:0;position:relative;aspect-ratio:553 / 551}
+  .vostk > span{position:absolute}
+  .vostk-a{left:0;top:0;width:calc(322 / 553 * 100%);aspect-ratio:1}
+  .vostk-b{left:calc(115 / 553 * 100%);top:calc(229 / 551 * 100%);
+           width:calc(438 / 553 * 100%);aspect-ratio:438 / 322}
+  .vobleed{display:block;margin:120px 0 0;width:100%;aspect-ratio:1440 / 561.797;
+           background:rgba(0,0,0,.05);overflow:hidden}
+  .vosnap{aspect-ratio:1183.4 / 487.6}
+  .vocus{margin-top:40px;display:flex;flex-direction:column;gap:24px}
+  .vocusr{display:flex;gap:24px}
+  .vocusr > .pwsnt{min-width:0}
+  .vc-a{flex:322 1 0;aspect-ratio:322 / 268}
+  .vc-b{flex:786 1 0;aspect-ratio:786 / 268}
+  .vc-c{flex:670 1 0;aspect-ratio:670 / 265}
+  .vc-d{flex:438 1 0;aspect-ratio:438 / 265}
+  [data-slot] > img,[data-slot] > video{width:100%;height:100%;display:block;object-fit:cover}
   .nffilm{background:#0A0A0A}
   #pgNfl .fd{padding-bottom:140px}
   @media (max-width:900px){
@@ -1257,6 +1276,10 @@
     .pw .pwsg.pwsg-2 > .pwsgc{aspect-ratio:554 / 788}
     .etart{width:var(--cs-fig);margin-top:20px;grid-template-columns:repeat(2,1fr);gap:4px}
     .etartt{border-radius:6px}
+    .vostk{width:var(--cs-fig);margin:24px auto 0}
+    .vobleed{margin-top:104px}
+    .vocus,.vocusr{gap:4px}
+    .vocus{margin-top:20px}
   }
 
   /* ── 474:65989 · SYSTEM SNAPSHOT ──────────────────────────────────────
@@ -1278,7 +1301,7 @@
 
   /* 474:65884 — the left column is label / list / button on a 40 rhythm; the
      "Overview" heading is not in the final frame. */
-  #pgJbl .cslede,#pgNfl .cslede,#pgEts .cslede{gap:40px}
+  #pgJbl .cslede,#pgNfl .cslede,#pgEts .cslede,#pgVolvo .cslede{gap:40px}
 
   /* ── 474:65930 / 474:65960 · the case-study page bar ──────────────────
      The wordmark is the full name at 20 Bold on -2%, the right side is one
@@ -1303,12 +1326,12 @@
   /* 474:65907 — the numerals are pure white in the frame, and the captions
      are NOT one colour: BFBFBF / 9F9F9F / BFBFBF across the three. Built as
      drawn; the middle one looks like an oversight. */
-  #pgJbl .cifig,#pgNfl .cifig,#pgEts .cifig{color:#FFFFFF}
+  #pgJbl .cifig,#pgNfl .cifig,#pgEts .cifig,#pgVolvo .cifig{color:#FFFFFF}
   #pgJbl .cirow > .cistat:nth-of-type(1) .cicap,
   #pgJbl .cirow > .cistat:nth-of-type(3) .cicap,
   #pgNfl .cirow > .cistat:nth-of-type(1) .cicap,
   #pgNfl .cirow > .cistat:nth-of-type(3) .cicap{color:#BFBFBF}
-  #pgJbl .cirule,#pgNfl .cirule,#pgEts .cirule{--rule-c:#1C1C1C}
+  #pgJbl .cirule,#pgNfl .cirule,#pgEts .cirule,#pgVolvo .cirule{--rule-c:#1C1C1C}
 
   /* ── 755:62411 · Next up ─────────────────────────────────────────────
      Rebuilt from a teaser into a PREVIEW. It used to be a 322 card beside a
@@ -8234,6 +8257,8 @@
      baseline, same 16:9 frame, same 438/139/553 body, same impact row.
      The page is content. That was the point of writing the block spec. -->
 <main class="page" id="pgVolvo" data-page="volvo" data-logo="volvo" hidden>
+  <!-- 809:53014 · Volvo. JBL's classes throughout, so JBL's section rhythm,
+       sticky columns and reveals (Kris, 2026-12-06). -->
   <section  data-surface="dark" class="cs">
     <div class="cstop">
       <span class="brand">Kris</span>
@@ -8250,8 +8275,6 @@
       </nav>
     </div>
 
-    <hr class="csrule ruleh">
-
     <div class="cshead">
       <h1 class="cshl">VOLVO</h1>
       <p class="cshclaim cstitle">How a Truck Launch Rewrote<br>the Playbook for an Industry</p>
@@ -8265,12 +8288,8 @@
 
     <div class="csbody">
       <div class="cslede">
-        <h2 class="csclaim cstitle">Overview</h2>
         <ul class="csdisc">
           <li class="csdlab">What we did</li>
-          <!-- one row, not five items. display:contents hands the words
-               straight back to the column on the desktop, and on a phone
-               it is the box that scrolls. -->
           <li class="csdrow"><span>Strategy</span><span>Visual identity</span><span>Design System</span><span>UI/UX</span><span>Content</span></li>
         </ul>
         <a class="cslive" href="https://www.volvotrucks.us" target="_blank" rel="noopener">Visit live site<span class="csliveai" aria-hidden="true"><svg viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -8318,7 +8337,72 @@
       </div>
     </section>
   </section>
-  <footer class="tfoot tfend" data-tfoot data-surface="dark"></footer>
+
+  <!-- 375:36527 · Volvo / Process — JBL's process band -->
+  <section  data-surface="light" class="pw">
+    <!-- 375:41037 — copy sits under the title on the left; the right column
+         is two stills, the second overlapping the first -->
+    <div class="pwrow pwrow-e">
+      <div class="pwl">
+        <p class="pweb"><b>VOLVO</b><s>/</s><em>Strategy</em></p>
+        <h2 class="pwt">Serving the next generation of truckers</h2>
+        <div class="pwcopy vocopy">
+          <p>The next generation of truckers are both digitally and technologically savy.</p>
+          <p>For their life on the road, often living inside their truck for days at a time, they demand a connected, comfortable, state-of-the-art environment.</p>
+        </div>
+      </div>
+      <div class="vostk">
+        <span class="vostk-a pwsgc" data-slot="375:41020"></span>
+        <span class="vostk-b pwsgc" data-slot="375:41027"></span>
+      </div>
+    </div>
+
+    <div class="pwmid">
+      <p class="pweb"><b>VOLVO</b><s>/</s><em>Visual identity</em></p>
+      <div class="pwct">
+        <h2 class="pwt pwt-c">A digital reveal built on form and function</h2>
+        <p class="pwlead">Driving customers to a state-of-the-art website that guides them through an informative, immersive journey showing what life will be like on the open road.</p>
+      </div>
+    </div>
+
+    <!-- 375:41042 — full bleed, 1440 x 561.8 -->
+    <span class="vobleed" data-slot="375:41042"></span>
+
+    <div class="pwico">
+      <p class="pweb"><s>/</s><em>Design system snapshot</em></p>
+      <span class="nfwide vosnap" data-slot="375:45337"></span>
+    </div>
+
+    <!-- 375:45341 — 2 x 2 on the column: 322 + 786, then 670 + 438 -->
+    <div class="pwmob">
+      <p class="pweb"><s>/</s><em>Customization</em></p>
+      <div class="vocus">
+        <div class="vocusr"><span class="pwsnt vc-a" data-slot="375:45547"></span><span class="pwsnt vc-b" data-slot="375:45542"></span></div>
+        <div class="vocusr"><span class="pwsnt vc-c" data-slot="375:45546"></span><span class="pwsnt vc-d" data-slot="375:45554"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section  data-surface="light" class="nu" aria-label="Next up">
+    <div class="nublock">
+      <p class="nut"><s>/</s><em>Next up</em></p>
+      <a class="nurow" href="#jbl" data-page="jbl"
+         aria-label="Read the JBL case study">
+        <span class="nuline">
+          <span class="nutext">
+            <span class="nuname">JBL</span>
+            <span class="nusub">Resetting the stage<br>for a global audio brand</span>
+          </span>
+          <span class="nuarrow" aria-hidden="true"><span class="nuarrowi"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 26H42M42 26L29 13M42 26L29 39" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <span class="nustage">
+          <span class="nuwin"><span class="nuplate"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/webm" src="media/jbl-hero.webm"><source type="video/mp4" src="media/jbl-hero.mp4"></video></span></span>
+          <span class="nuskrim" aria-hidden="true"></span>
+        </span>
+      </a>
+    </div>
+    <footer class="tfoot" data-tfoot></footer>
+  </section>
 </main>
 
 <!-- ── 318:17022 · NFL / Intro ─────────────────────────────────────────
@@ -12471,7 +12555,7 @@
      eyebrows on the same word reveal as the titles they sit over. Nothing
      here is new: it is the About page's two treatments applied section by
      section so the whole study reads in one voice. */
-  document.querySelectorAll('#pgJbl .pw, #pgNfl .pw, #pgEts .pw').forEach(pw=>{ (function(){
+  document.querySelectorAll('#pgJbl .pw, #pgNfl .pw, #pgEts .pw, #pgVolvo .pw').forEach(pw=>{ (function(){
     if(!pw||!window.__rv) return;
     const rv=window.__rv;
     const word=el=>rv.add({els:rv.words(el), host:el, kind:'word',
