@@ -1161,8 +1161,9 @@
        that does not sit above it gets covered by it — which is the whole
        study, not just the black one. */
     #pgJbl .cs,#pgJbl .pw,#pgJbl .fd,
-    #pgNfl .cs,#pgNfl .pw,#pgNfl .fd{position:relative;z-index:2}
-    #pgJbl .nu,#pgNfl .nu{position:sticky;bottom:0;z-index:1}
+    #pgNfl .cs,#pgNfl .pw,#pgNfl .fd,
+    #pgEts .cs,#pgEts .pw{position:relative;z-index:2}
+    #pgJbl .nu,#pgNfl .nu,#pgEts .nu{position:sticky;bottom:0;z-index:1}
   }
 
   /* ── 465:19037 · JBL testimonial ─────────────────────────────────────
@@ -1238,7 +1239,13 @@
   /* inside the 1130 column it still runs to the 1178 page guides */
   .nfwide.nfwide-in{width:calc(1178 / 1130 * 100%);
           margin-left:calc(-24 / 1130 * 100%)}
-  .nfcym{border-radius:12px}
+  .nfcym,.etcym{border-radius:12px}
+  .etcym{aspect-ratio:553 / 484}
+  .etart{margin:40px auto 0;width:min(1178px, calc(100% - var(--m) * 2));
+         display:grid;grid-template-columns:repeat(3,1fr);
+         column-gap:calc(40 / 1178 * 100%);row-gap:24px}
+  .etartt{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden}
+  .etartt img{width:100%;height:100%;display:block;object-fit:cover}
   .nffilm{background:#0A0A0A}
   #pgNfl .fd{padding-bottom:140px}
   @media (max-width:900px){
@@ -1248,6 +1255,8 @@
     .nfwide{width:var(--cs-fig);margin-top:20px}
     .nfwide.nfwide-in{width:100%;margin-left:0}
     .pw .pwsg.pwsg-2 > .pwsgc{aspect-ratio:554 / 788}
+    .etart{width:var(--cs-fig);margin-top:20px;grid-template-columns:repeat(2,1fr);gap:4px}
+    .etartt{border-radius:6px}
   }
 
   /* ── 474:65989 · SYSTEM SNAPSHOT ──────────────────────────────────────
@@ -1269,7 +1278,7 @@
 
   /* 474:65884 — the left column is label / list / button on a 40 rhythm; the
      "Overview" heading is not in the final frame. */
-  #pgJbl .cslede,#pgNfl .cslede{gap:40px}
+  #pgJbl .cslede,#pgNfl .cslede,#pgEts .cslede{gap:40px}
 
   /* ── 474:65930 / 474:65960 · the case-study page bar ──────────────────
      The wordmark is the full name at 20 Bold on -2%, the right side is one
@@ -1294,12 +1303,12 @@
   /* 474:65907 — the numerals are pure white in the frame, and the captions
      are NOT one colour: BFBFBF / 9F9F9F / BFBFBF across the three. Built as
      drawn; the middle one looks like an oversight. */
-  #pgJbl .cifig,#pgNfl .cifig{color:#FFFFFF}
+  #pgJbl .cifig,#pgNfl .cifig,#pgEts .cifig{color:#FFFFFF}
   #pgJbl .cirow > .cistat:nth-of-type(1) .cicap,
   #pgJbl .cirow > .cistat:nth-of-type(3) .cicap,
   #pgNfl .cirow > .cistat:nth-of-type(1) .cicap,
   #pgNfl .cirow > .cistat:nth-of-type(3) .cicap{color:#BFBFBF}
-  #pgJbl .cirule,#pgNfl .cirule{--rule-c:#1C1C1C}
+  #pgJbl .cirule,#pgNfl .cirule,#pgEts .cirule{--rule-c:#1C1C1C}
 
   /* ── 755:62411 · Next up ─────────────────────────────────────────────
      Rebuilt from a teaser into a PREVIEW. It used to be a 322 card beside a
@@ -8549,6 +8558,8 @@
 </main>
 
 <main class="page" id="pgEts" data-page="ets" data-logo="ets" hidden>
+  <!-- 809:53013 · ETS Desktop. JBL's classes throughout, so JBL's section
+       rhythm, sticky columns and reveals (Kris, 2026-12-06). -->
   <section  data-surface="dark" class="cs">
     <div class="cstop">
       <span class="brand">Kris</span>
@@ -8565,32 +8576,20 @@
       </nav>
     </div>
 
-    <hr class="csrule ruleh">
-
     <div class="cshead">
       <h1 class="cshl">ETS</h1>
-      <p class="cshclaim cstitle">Shaping the future of<br>education solutions</p>
+      <p class="cshclaim cstitle">Transforming ETS into a<br>Global Leader in Education</p>
     </div>
 
-    <!-- ETS/1. Hero/Project Page_ETS, 1920x1080 down to 1600x900. Next up is
-         a picture of THIS plate, so both carry the same file: one download,
-         and the morph hands one film from the preview to the hero rather than
-         cutting between two encodes of it. Native 16:9, so it fills the 16:9
-         plate with nothing cropped — JBL's own file is 1600x838 and loses 7%
-         off its sides to object-fit. Same shape on screen either way. -->
     <div class="csstage"><div class="csplate">
       <video id="etsHero" autoplay muted playsinline preload="auto" aria-label="ETS" poster="media/ets-hero.webp"><source type="video/webm" src="media/ets-hero.webm"><source type="video/mp4" src="media/ets-hero.mp4"></video>
     </div></div>
 
     <div class="csbody">
       <div class="cslede">
-        <h2 class="csclaim cstitle">Overview</h2>
         <ul class="csdisc">
           <li class="csdlab">What we did</li>
-          <!-- one row, not five items. display:contents hands the words
-               straight back to the column on the desktop, and on a phone
-               it is the box that scrolls. -->
-          <li class="csdrow"><span>Strategy</span><span>Visual identity</span><span>Iconography</span><span>UI/UX</span><span>Content</span></li>
+          <li class="csdrow"><span>Strategy</span><span>Visual identity</span><span>Brand</span><span>Web</span><span>System</span></li>
         </ul>
         <a class="cslive" href="https://www.ets.org" target="_blank" rel="noopener">Visit live site<span class="csliveai" aria-hidden="true"><svg viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
@@ -8606,7 +8605,7 @@
         </div>
         <div class="csblock">
           <h3>What we delivered</h3>
-          <p>We partnered with ETS for a comprehensive business and brand transformation, intent on driving successful B2B growth and bolstering its reputation globally. Over six months, we evolved ETS&rsquo; strategic vision by overhauling its business, leading strategy for a vast rebrand, and delivering refreshed storytelling and design across every digital touchpoint.</p>
+          <p>Over six months, we evolved ETS&rsquo; strategic vision by overhauling its business, leading strategy for a vast rebrand, and delivering refreshed storytelling and design across every digital touchpoint.</p>
         </div>
       </div>
     </div>
@@ -8637,7 +8636,96 @@
       </div>
     </section>
   </section>
-  <footer class="tfoot tfend" data-tfoot data-surface="dark"></footer>
+
+  <!-- 757:73822 · ETS / Audit — JBL's process band -->
+  <section  data-surface="light" class="pw">
+    <div class="pwrow pwrow-e">
+      <div class="pwl">
+        <p class="pweb"><b>ETS</b><s>/</s><em>Strategy</em></p>
+        <h2 class="pwt">Creating a leader in future readiness</h2>
+      </div>
+      <div class="pwcopy">
+        <p>While the TOEFL and GRE tests had strong public recognition, the ETS corporate brand lacked clarity and equity. Code and Theory repositioned ETS as a Future Readiness leader, leveraging its measurement science expertise to expand across B2B, B2G, B2C, and B2W markets.</p>
+        <p>By creating a unified brand narrative and strategy, we set ETS up to reach new audiences, support acquisitions, and drive success in an evolving education and workforce landscape.</p>
+      </div>
+    </div>
+
+    <!-- 757:74283 — JBL's three-image collage, same board -->
+    <div class="pwsg">
+      <span class="pwsgc"><img src="media/ets-col-a.webp" alt="ETS workshop" loading="lazy" decoding="async"></span>
+      <span class="pwsgr">
+        <span class="pwsgc"><img src="media/ets-col-b.webp" alt="ETS students working together" loading="lazy" decoding="async"></span>
+        <span class="pwsgc"><img src="media/ets-col-c.webp" alt="ETS students in class" loading="lazy" decoding="async"></span>
+      </span>
+    </div>
+
+    <div class="pwmot">
+      <div class="pwrow pwrow-e">
+        <div class="pwl">
+          <p class="pweb"><s>/</s><em>Approach</em></p>
+          <h2 class="pwt">Strategic Design for a Changing Brand</h2>
+        </div>
+        <div class="pwcopy">
+          <p>As ETS evolved its business beyond education, we helped reposition its digital experience to reflect a future-ready organization. From our earliest workshops, we aligned design decisions with business goals, balancing measurable outcomes with a more human, accessible brand.</p>
+          <p>Our work laid the foundation for a more confident, category-defining digital presence.</p>
+          <span class="pwcym etcym"><img src="media/ets-approach.webp" alt="ETS site navigation" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+      <div class="pwbites">
+        <span class="pwbite"><img src="media/ets-bite-1.webp" alt="ETS page layout" loading="lazy" decoding="async"></span>
+        <span class="pwbite"><img src="media/ets-bite-2.webp" alt="ETS page layout" loading="lazy" decoding="async"></span>
+        <span class="pwbite"><img src="media/ets-bite-3.webp" alt="ETS component board" loading="lazy" decoding="async"></span>
+      </div>
+    </div>
+
+    <div class="pwmid">
+      <p class="pweb"><b>ETS</b><s>/</s><em>Visual identity</em></p>
+      <div class="pwct">
+        <h2 class="pwt pwt-c">Flexible brand system</h2>
+        <p class="pwlead">We created a flexible brand identity system and digital experience, representing ETS&rsquo;s commitment to advancing the science of measurement to power human progress.</p>
+      </div>
+    </div>
+
+    <!-- 757:73833 — 1178 on the page guides, label inset 24 -->
+    <div class="pwico">
+      <p class="pweb"><s>/</s><em>System snapshot</em></p>
+      <span class="nfwide" style="aspect-ratio:1178 / 663"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/mp4" src="media/ets-snapshot.mp4"></video></span>
+    </div>
+
+    <!-- 757:73857 — six artworks, 3 x 2, 40 across and 24 down -->
+    <div class="pwico">
+      <p class="pweb"><s>/</s><em>Artwork</em></p>
+      <div class="etart">
+        <span class="etartt"><img src="media/ets-art-1.webp" alt="Globe illustration" loading="lazy" decoding="async"></span>
+        <span class="etartt"><img src="media/ets-art-2.webp" alt="Diploma illustration" loading="lazy" decoding="async"></span>
+        <span class="etartt"><img src="media/ets-art-3.webp" alt="Idea illustration" loading="lazy" decoding="async"></span>
+        <span class="etartt"><img src="media/ets-art-4.webp" alt="Teacher illustration" loading="lazy" decoding="async"></span>
+        <span class="etartt"><img src="media/ets-art-5.webp" alt="Globe in hand illustration" loading="lazy" decoding="async"></span>
+        <span class="etartt"><img src="media/ets-art-6.webp" alt="Handshake illustration" loading="lazy" decoding="async"></span>
+      </div>
+    </div>
+  </section>
+
+  <section  data-surface="light" class="nu" aria-label="Next up">
+    <div class="nublock">
+      <p class="nut"><s>/</s><em>Next up</em></p>
+      <a class="nurow" href="#nfl" data-page="nfl"
+         aria-label="Read the NFL case study">
+        <span class="nuline">
+          <span class="nutext">
+            <span class="nuname">NFL</span>
+            <span class="nusub">Designing the<br>future of football</span>
+          </span>
+          <span class="nuarrow" aria-hidden="true"><span class="nuarrowi"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 26H42M42 26L29 13M42 26L29 39" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <span class="nustage">
+          <span class="nuwin"><span class="nuplate"><video muted loop playsinline preload="metadata" aria-hidden="true" poster="media/nfl-hero.webp"><source type="video/mp4" src="media/nfl-hero.mp4"></video></span></span>
+          <span class="nuskrim" aria-hidden="true"></span>
+        </span>
+      </a>
+    </div>
+    <footer class="tfoot" data-tfoot></footer>
+  </section>
 </main>
 
 <div class="nav-wrap">
@@ -12377,7 +12465,7 @@
      eyebrows on the same word reveal as the titles they sit over. Nothing
      here is new: it is the About page's two treatments applied section by
      section so the whole study reads in one voice. */
-  document.querySelectorAll('#pgJbl .pw, #pgNfl .pw').forEach(pw=>{ (function(){
+  document.querySelectorAll('#pgJbl .pw, #pgNfl .pw, #pgEts .pw').forEach(pw=>{ (function(){
     if(!pw||!window.__rv) return;
     const rv=window.__rv;
     const word=el=>rv.add({els:rv.words(el), host:el, kind:'word',
