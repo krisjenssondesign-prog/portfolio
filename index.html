@@ -1160,8 +1160,9 @@
        pinned to the bottom of the window for the whole page, so anything
        that does not sit above it gets covered by it — which is the whole
        study, not just the black one. */
-    #pgJbl .cs,#pgJbl .pw,#pgJbl .fd{position:relative;z-index:2}
-    #pgJbl .nu{position:sticky;bottom:0;z-index:1}
+    #pgJbl .cs,#pgJbl .pw,#pgJbl .fd,
+    #pgNfl .cs,#pgNfl .pw,#pgNfl .fd{position:relative;z-index:2}
+    #pgJbl .nu,#pgNfl .nu{position:sticky;bottom:0;z-index:1}
   }
 
   /* ── 465:19037 · JBL testimonial ─────────────────────────────────────
@@ -1217,6 +1218,38 @@
          background:rgba(0,0,0,.05)}
   .pwsgc img{width:100%;height:100%;display:block;object-fit:cover}
 
+  /* ── 806:27648 · NFL — the blocks JBL does not have ───────────────────
+     Same shells, same guides, same section gaps as JBL; only the boards
+     differ. Containers take the standing 12. */
+  .csbtns{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+  .pwsg.pwsg-2{gap:calc(24 / 1132 * 100%)}
+  .pwsg.pwsg-2 > .pwsgc{aspect-ratio:554 / 788}
+  .nfsn{margin:40px auto 0;width:100%;display:flex;flex-direction:column;
+        gap:24px}
+  .nfsnr{display:flex;gap:24px}
+  .nfsnr > .pwsnt{flex:1 1 0;min-width:0}
+  .nfsnr-2 > .pwsnt{aspect-ratio:554 / 344}
+  .nfsnr-3 > .pwsnt{aspect-ratio:361.333 / 352}
+  .nfsnw{width:100%;aspect-ratio:1132 / 610}
+  .nfwide{display:block;margin:40px auto 0;
+          width:min(1178px, calc(100% - var(--m) * 2));aspect-ratio:1178 / 610;
+          border-radius:12px;overflow:hidden;background:rgba(0,0,0,.05)}
+  .nfwide video,.nffilm video,.nffilm img{width:100%;height:100%;display:block;object-fit:cover}
+  /* inside the 1130 column it still runs to the 1178 page guides */
+  .nfwide.nfwide-in{width:calc(1178 / 1130 * 100%);
+          margin-left:calc(-24 / 1130 * 100%)}
+  .nfcym{border-radius:12px}
+  .nffilm{background:#0A0A0A}
+  #pgNfl .fd{padding-bottom:140px}
+  @media (max-width:900px){
+    .nfsnr{gap:4px} .nfsn{margin-top:20px;gap:4px}
+    .nfsnr > .pwsnt,.nfsnw,.nfwide{border-radius:6px}
+    .pw .pwsg.pwsg-2{gap:calc(4 / 369 * 100%)}
+    .nfwide{width:var(--cs-fig);margin-top:20px}
+    .nfwide.nfwide-in{width:100%;margin-left:0}
+    .pw .pwsg.pwsg-2 > .pwsgc{aspect-ratio:554 / 788}
+  }
+
   /* ── 474:65989 · SYSTEM SNAPSHOT ──────────────────────────────────────
      The board is 1131.25 inside a 1132 box; the columns carry their drawn
      widths as flex-basis and the tiles their drawn heights, so every gap
@@ -1236,7 +1269,7 @@
 
   /* 474:65884 — the left column is label / list / button on a 40 rhythm; the
      "Overview" heading is not in the final frame. */
-  #pgJbl .cslede{gap:40px}
+  #pgJbl .cslede,#pgNfl .cslede{gap:40px}
 
   /* ── 474:65930 / 474:65960 · the case-study page bar ──────────────────
      The wordmark is the full name at 20 Bold on -2%, the right side is one
@@ -1261,10 +1294,12 @@
   /* 474:65907 — the numerals are pure white in the frame, and the captions
      are NOT one colour: BFBFBF / 9F9F9F / BFBFBF across the three. Built as
      drawn; the middle one looks like an oversight. */
-  #pgJbl .cifig{color:#FFFFFF}
+  #pgJbl .cifig,#pgNfl .cifig{color:#FFFFFF}
   #pgJbl .cirow > .cistat:nth-of-type(1) .cicap,
-  #pgJbl .cirow > .cistat:nth-of-type(3) .cicap{color:#BFBFBF}
-  #pgJbl .cirule{--rule-c:#1C1C1C}
+  #pgJbl .cirow > .cistat:nth-of-type(3) .cicap,
+  #pgNfl .cirow > .cistat:nth-of-type(1) .cicap,
+  #pgNfl .cirow > .cistat:nth-of-type(3) .cicap{color:#BFBFBF}
+  #pgJbl .cirule,#pgNfl .cirule{--rule-c:#1C1C1C}
 
   /* ── 755:62411 · Next up ─────────────────────────────────────────────
      Rebuilt from a teaser into a PREVIEW. It used to be a 322 card beside a
@@ -8278,6 +8313,9 @@
      is just whatever word goes there. The counter reads its decimal places
      off the written value. -->
 <main class="page" id="pgNfl" data-page="nfl" data-logo="nfl" hidden>
+  <!-- 806:27648 · NFL / Final. Every class below is JBL's, so the section
+       rhythm, the sticky columns and the reveals are JBL's too: where the
+       frame's spacing differs, JBL's wins (Kris, 2026-12-06). -->
   <section  data-surface="dark" class="cs">
     <div class="cstop">
       <span class="brand">Kris</span>
@@ -8294,26 +8332,30 @@
       </nav>
     </div>
 
-    <hr class="csrule ruleh">
-
     <div class="cshead">
       <h1 class="cshl">NFL</h1>
-      <p class="cshclaim cstitle">Fueling the Weekly<br>Rhythm of Football</p>
+      <p class="cshclaim cstitle">Designing the<br>future of football</p>
     </div>
 
-    <div class="csstage"><div class="csplate"></div></div>
+    <!-- 806:27671 — NFL/NFL Hero.mov. As JBL's: no loop, it plays once and
+         holds its last frame -->
+    <div class="csstage"><div class="csplate">
+      <video id="nflHero" autoplay muted playsinline preload="auto" aria-label="NFL" poster="media/nfl-hero.webp">
+        <source type="video/mp4" src="media/nfl-hero.mp4">
+      </video>
+    </div></div>
 
     <div class="csbody">
       <div class="cslede">
-        <h2 class="csclaim cstitle">Overview</h2>
         <ul class="csdisc">
           <li class="csdlab">What we did</li>
-          <!-- one row, not five items. display:contents hands the words
-               straight back to the column on the desktop, and on a phone
-               it is the box that scrolls. -->
-          <li class="csdrow"><span>Strategy</span><span>Visual identity</span><span>Iconography</span><span>UI/UX</span><span>Content</span></li>
+          <li class="csdrow"><span>Strategy</span><span>Visual identity</span><span>Brand</span><span>Web</span><span>System</span></li>
         </ul>
-        <a class="cslive" href="https://www.nfl.com" target="_blank" rel="noopener">Visit live site<span class="csliveai" aria-hidden="true"><svg viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <!-- 806:27948 — two Action Buttons, 13 apart -->
+        <div class="csbtns">
+          <a class="cslive" href="https://www.nfl.com" target="_blank" rel="noopener">Visit live site<span class="csliveai" aria-hidden="true"><svg viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <a class="cslive" href="https://apps.apple.com/app/nfl/id389781154" target="_blank" rel="noopener">App Store<span class="csliveai" aria-hidden="true"><svg viewBox="0 0 15 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M.8 5h13.4m0 0L10.2 1M14.2 5l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
       </div>
 
       <div class="csread">
@@ -8337,28 +8379,173 @@
       <div class="cirow">
         <div class="cistat">
           <p class="cifig"><span class="cival"><span
+             class="cisz" aria-hidden="true">5</span><span class="civ" data-to="5">5</span></span><span
+             class="cipct">+</span></p>
+          <p class="cicap">Million weekly<br>app users</p>
+        </div>
+        <span class="cirule rulev" aria-hidden="true"></span>
+        <div class="cistat">
+          <p class="cifig"><span class="cival"><span
              class="cisz" aria-hidden="true">2.3</span><span class="civ" data-to="2.3">2.3</span></span><span
              class="cipct">B</span></p>
-          <p class="cicap">Minutes streamed<br>on app</p>
+          <p class="cicap">Minutes streamed<br>in app</p>
         </div>
         <span class="cirule rulev" aria-hidden="true"></span>
         <div class="cistat">
-          <p class="cifig"><span class="cipl">+</span><span class="cival"><span
-             class="cisz" aria-hidden="true">21.2</span><span class="civ" data-to="21.2">21.2</span></span><span
-             class="cipct">min</span></p>
-          <p class="cicap">Spent on average<br>per visit (+20% YoY)</p>
-        </div>
-        <span class="cirule rulev" aria-hidden="true"></span>
-        <div class="cistat">
-          <p class="cifig"><span class="cipl">+</span><span class="cival"><span
-             class="cisz" aria-hidden="true">5</span><span class="civ" data-to="5">5</span></span><span
-             class="cipct">M</span></p>
-          <p class="cicap">Weekly users</p>
+          <p class="cifig"><span class="cival"><span
+             class="cisz" aria-hidden="true">21.3</span><span class="civ" data-to="21.3">21.3</span></span></p>
+          <p class="cicap">Minutes spent in<br>average in app</p>
         </div>
       </div>
     </section>
   </section>
-  <footer class="tfoot tfend" data-tfoot data-surface="dark"></footer>
+
+  <!-- 806:27727 · NFL / Audit — JBL's process band -->
+  <section  data-surface="light" class="pw">
+    <div class="pwrow pwrow-e">
+      <div class="pwl">
+        <p class="pweb pweb-a"><b>NFL</b><s>/</s><em>strategy</em></p>
+        <h2 class="pwt">A video-first redesign to deepen fan engagement</h2>
+      </div>
+      <div class="pwcopy">
+        <p>Football runs on a weekly rhythm&mdash;from anticipation to kickoff and beyond&mdash;while the NFL keeps fans engaged year-round through fantasy, betting, new shows, and live experiences. The app needed to reflect that always-on momentum.</p>
+        <p>Instead, it felt disjointed and static, falling short of the league&rsquo;s vibrancy, energy, and boldness. This case study explores how the NFL and Code and Theory approached a video-first redesign to reimagine the mobile experience</p>
+      </div>
+    </div>
+
+    <!-- 806:27741 — before / after, two 554 x 788 on a 24 gap -->
+    <div class="pwsg pwsg-2">
+      <span class="pwsgc"><img src="media/nfl-audit-a.webp" alt="The NFL app before the redesign" loading="lazy" decoding="async"></span>
+      <span class="pwsgc"><img src="media/nfl-audit-b.webp" alt="The NFL app after the redesign" loading="lazy" decoding="async"></span>
+    </div>
+
+    <div class="pwmid">
+      <p class="pweb"><b>NFL</b><s>/</s><em>Visual identity</em></p>
+      <div class="pwct">
+        <h2 class="pwt pwt-c">Visual design system</h2>
+        <p class="pwlead">Our visual design aims to strengthen the connection between fans and their favorite teams, while accommodating sub-brands like NFL RedZone, NFL+, and NFL Network.</p>
+      </div>
+    </div>
+
+    <!-- 806:27753 — SYSTEM SNAPSHOT: 2 / 3 / 1 on a 24 grid -->
+    <div class="pwmob">
+      <p class="pweb pweb-b"><s>/</s><em>SYSTEM SNAPSHOT</em></p>
+      <div class="nfsn">
+        <div class="nfsnr nfsnr-2">
+          <span class="pwsnt"><img src="media/nfl-sn-1a.webp" alt="NFL shield" loading="lazy" decoding="async"></span>
+          <span class="pwsnt"><img src="media/nfl-sn-1b.webp" alt="The 32 team marks" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="nfsnr nfsnr-3">
+          <span class="pwsnt"><img src="media/nfl-sn-2a.webp" alt="NFL RedZone" loading="lazy" decoding="async"></span>
+          <span class="pwsnt"><img src="media/nfl-sn-2b.webp" alt="NFL+" loading="lazy" decoding="async"></span>
+          <span class="pwsnt"><img src="media/nfl-sn-2c.webp" alt="NFL Network" loading="lazy" decoding="async"></span>
+        </div>
+        <span class="pwsnt nfsnw"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/mp4" src="media/nfl-snapshot.mp4"></video></span>
+      </div>
+    </div>
+
+    <!-- 806:27767 — 1178 on the page guides, label inset 24, as the JBL
+         icon grid -->
+    <div class="pwico">
+      <p class="pweb"><s>/</s><em>Game card component</em></p>
+      <span class="nfwide"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/mp4" src="media/nfl-gamecard.mp4"></video></span>
+    </div>
+
+    <div class="pwmot">
+      <div class="pwrow pwrow-e">
+        <div class="pwl">
+          <p class="pweb"><s>/</s><em>Matchup &amp; Video first</em></p>
+          <h2 class="pwt">Enhancing every gameday</h2>
+        </div>
+        <div class="pwcopy">
+          <p>With up to 14 games from 1 pm to 8 pm EST, the app ensures fans can stay connected, whether at home, at the bar, or on the go.</p>
+          <p>With NFL+, users gain access to live local and national games, as well as RedZone, putting the ultimate Gameday experience directly in their hands.</p>
+          <span class="pwcym nfcym"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/mp4" src="media/nfl-gameday.mp4"></video></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pwmot">
+      <div class="pwrow pwrow-e">
+        <div class="pwl">
+          <p class="pweb"><s>/</s><em>Matchup &amp; Video first</em></p>
+          <h2 class="pwt">Not just the season. Year around experience</h2>
+        </div>
+        <div class="pwcopy">
+          <p>The design system must not only capture the unique identities of the off season events but also seamlessly integrate with the broader NFL brand and 32 team color palettes, ensuring a cohesive experience year-round.</p>
+        </div>
+      </div>
+      <span class="nfwide nfwide-in"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/mp4" src="media/nfl-yearround.mp4"></video></span>
+    </div>
+  </section>
+
+  <!-- 806:27797 · NFL / Final Design -->
+  <section  data-surface="dark" class="fd">
+    <div class="fdhead">
+      <p class="fdeb"><b>NFL</b><s>/</s><em>Final design</em></p>
+      <div class="fdct">
+        <h2 class="fdt">One system, every moment of the week</h2>
+        <p class="fdlead">We designed one system across the moments fans keep coming back for: live games and scores on Sunday, team and matchup detail through the week, and replays whenever they missed a play, so every screen feels like the NFL.</p>
+      </div>
+    </div>
+
+    <div class="fdrow">
+      <div class="fdindex">
+        <div class="fdi on" data-i="0" role="button" tabindex="0">
+          <div class="fdic">
+            <h3>HOME &amp; SCORES</h3>
+            <p>Live games, scores and highlights up front, built for gameday.</p>
+          </div>
+          <span class="fdiar" aria-hidden="true"><svg viewBox="0 0 37.895 25.263" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.021 12.632H35.874M25.269 2.026L35.874 12.632L25.269 23.237" stroke="currentColor" stroke-width="4.042" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <span class="fdrule ruleh" aria-hidden="true"></span>
+        <div class="fdi" data-i="1" role="button" tabindex="0">
+          <div class="fdic">
+            <h3>DETAIL &amp; TEAMS</h3>
+            <p>Matchups, standings and every team&rsquo;s own colors, a tap away.</p>
+          </div>
+          <span class="fdiar" aria-hidden="true"><svg viewBox="0 0 37.895 25.263" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.021 12.632H35.874M25.269 2.026L35.874 12.632L25.269 23.237" stroke="currentColor" stroke-width="4.042" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <span class="fdrule ruleh" aria-hidden="true"></span>
+        <div class="fdi" data-i="2" role="button" tabindex="0">
+          <div class="fdic">
+            <h3>REPLAYS</h3>
+            <p>Every game and highlight on demand, all season long.</p>
+          </div>
+          <span class="fdiar" aria-hidden="true"><svg viewBox="0 0 37.895 25.263" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.021 12.632H35.874M25.269 2.026L35.874 12.632L25.269 23.237" stroke="currentColor" stroke-width="4.042" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="fdpanels">
+        <div class="fdpanel" data-i="0"><div class="fdtwo"><span class="fdph"><img src="media/nfl-m1.webp" alt="NFL app home" loading="lazy" decoding="async"></span><span class="fdph"><img src="media/nfl-m2.webp" alt="NFL app scores" loading="lazy" decoding="async"></span></div></div>
+        <div class="fdpanel" data-i="1"><div class="fdtwo"><span class="fdph"><img src="media/nfl-m3.webp" alt="NFL app game detail" loading="lazy" decoding="async"></span><span class="fdph"><img src="media/nfl-m4.webp" alt="NFL app team page" loading="lazy" decoding="async"></span></div></div>
+        <div class="fdpanel" data-i="2"><div class="fdtwo"><span class="fdph"><img src="media/nfl-m5.webp" alt="NFL app replays" loading="lazy" decoding="async"></span><span class="fdph"><img src="media/nfl-m6.webp" alt="NFL app replays" loading="lazy" decoding="async"></span></div></div>
+      </div>
+    </div>
+
+    <!-- 806:27887 — image 1797, full bleed: 1445 on a 1440 frame, 785 tall -->
+    <div class="fdfilm nffilm"><img src="media/nfl-film.webp" alt="The NFL app across the 32 team themes" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section  data-surface="light" class="nu" aria-label="Next up">
+    <div class="nublock">
+      <p class="nut"><s>/</s><em>Next up</em></p>
+      <a class="nurow" href="#volvo" data-page="volvo"
+         aria-label="Read the Volvo case study">
+        <span class="nuline">
+          <span class="nutext">
+            <span class="nuname">Volvo</span>
+            <span class="nusub">A truck launch that rewrote<br>the industry playbook.</span>
+          </span>
+          <span class="nuarrow" aria-hidden="true"><span class="nuarrowi"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 26H42M42 26L29 13M42 26L29 39" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <span class="nustage">
+          <span class="nuwin"><span class="nuplate"><video muted loop playsinline preload="metadata" aria-hidden="true"><source type="video/mp4" src="media/volvo-hero.mp4"></video></span></span>
+          <span class="nuskrim" aria-hidden="true"></span>
+        </span>
+      </a>
+    </div>
+    <footer class="tfoot" data-tfoot></footer>
+  </section>
 </main>
 
 <main class="page" id="pgEts" data-page="ets" data-logo="ets" hidden>
@@ -12190,8 +12377,7 @@
      eyebrows on the same word reveal as the titles they sit over. Nothing
      here is new: it is the About page's two treatments applied section by
      section so the whole study reads in one voice. */
-  (function(){
-    const pw=document.querySelector('#pgJbl .pw');
+  document.querySelectorAll('#pgJbl .pw, #pgNfl .pw').forEach(pw=>{ (function(){
     if(!pw||!window.__rv) return;
     const rv=window.__rv;
     const word=el=>rv.add({els:rv.words(el), host:el, kind:'word',
@@ -12280,7 +12466,7 @@
       if(row.length) soft(row, row[0], {from:.95, to:.70, overlap:.80, once:true});
     }
     rv.tick();
-  })();
+  })(); });
 
   /* ── JBL / Process — the strategy tiles ─────────────────────────────
      Seventeen containers travelling at seven different speeds, out of ONE
@@ -12477,8 +12663,7 @@
        What is actually being asked is "is the sheet still over it", which is
        one rect test. Covered: paused and held at zero. Uncovered: it starts,
        from the top, exactly when it appears. */
-    const nuSec=document.querySelector('.nu');
-    if(nuSec){
+    document.querySelectorAll('.nu').forEach(nuSec=>{
       const plate=nuSec.querySelector('.nuplate video');
       /* the plate overflows its window by design, so how much of it is on
          screen has to be asked of the WINDOW — the plate's own rect says
@@ -12559,7 +12744,7 @@
         addEventListener('load',nuCheck);
         nuCheck();
       }
-    }
+    });
   })();
 
   /* ── pushed by the cursor ───────────────────────────────────────────
@@ -12670,8 +12855,7 @@
      Driven from the PANELS, not from scroll maths — the panel whose middle
      is nearest the middle of the window owns the index. That keeps working
      when a panel changes height, which placeholders certainly will. */
-  (function(){
-    const fd=document.querySelector('#pgJbl .fd');
+  document.querySelectorAll('#pgJbl .fd, #pgNfl .fd').forEach(fd=>{ (function(){
     if(!fd) return;
     const rv=window.__rv;
     if(rv){
@@ -12768,7 +12952,9 @@
     const stack=fd.querySelector('.fdpanels');
     if(stack && 'IntersectionObserver' in window){
       new IntersectionObserver(es=>{
-        document.documentElement.classList.toggle('snapping', es[0].isIntersecting);
+        const S=window.__snapS||(window.__snapS=new Set());
+        if(es[0].isIntersecting) S.add(stack); else S.delete(stack);
+        document.documentElement.classList.toggle('snapping', S.size>0);
         /* generous, and deliberately so: a NEGATIVE margin switched snapping
            off mid-gesture near the ends of the stack and cancelled the very
            flick it exists for. On either side of the stack it is off. */
@@ -12788,7 +12974,7 @@
         if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); go(); }
       });
     });
-  })();
+  })(); });
 
   /* ── settled testimonial row ────────────────────────────────────────
      Four cards end exactly on the guides, so there is nothing to pan and the
