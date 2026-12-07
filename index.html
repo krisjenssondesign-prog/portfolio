@@ -2477,6 +2477,63 @@
     .stlede p{opacity:1;filter:none;transform:none;will-change:auto}
   }
 
+  /* ══ 809:53595 - the second section, rev. 2026-12-07 ════════════════════
+     These come after the old rules on purpose and override them: the lede
+     row is unchanged, but My approach and the awards left the copy column
+     and run the full 1130 under it. */
+  .st{padding:80px var(--m) 80px}
+  .stmore{position:relative;z-index:2;margin:187px auto 0;
+          width:min(1130px, calc(100% - var(--m) * 2));
+          display:flex;flex-direction:column;gap:112px}
+  .stmore .stgroup{gap:36px}
+  /* the rows: no top padding on the first, 32 above and below the rest, a
+     1.4 #E7E7E7 rule between rows and none above the first or under the last */
+  .stmore .swrow{padding:32px 0}
+  .stmore .swrow:first-child{padding-top:0}
+  .stmore .swrow:last-child{padding-bottom:0}
+  .stmore .swrow::after{left:0}
+  .stmore .swrow:last-child::after,.stmore .swrow:first-child::before{display:none}
+  .stmore .swhead{align-items:center;gap:80px}
+  /* 809:53614 - 80 Saans SemiBold, caps, cap-trimmed */
+  .stmore .swt{margin:0;font-family:var(--font-ui);
+        font-size:clamp(28px, 5.556vw, 80px);font-weight:600;line-height:1.45;
+        letter-spacing:0;text-transform:uppercase;color:#1A1A1A;
+        text-box:trim-both cap alphabetic;
+        text-box-trim:trim-both;text-box-edge:cap alphabetic}
+  /* 809:53615 - 40 x 40, two 2px #171717 strokes */
+  .stmore .swic{width:40px;height:40px}
+  .stmore .swic::before{width:2px;height:40px}
+  .stmore .swic::after{width:40px;height:2px}
+  .stmore .swbody{max-width:calc(633 / 1130 * 100%)}
+  .stmore .swbody p{margin:0;padding-top:24px;font-family:var(--font-ui);
+        font-size:18px;font-weight:500;line-height:1.25;letter-spacing:0;
+        color:#777777}
+  /* 809:53644 - 1107 of the 1130, rows 24 off a hairline on both sides */
+  .stmore .staw{gap:0;max-width:calc(1107 / 1130 * 100%)}
+  .stmore .stawrow{max-width:none;padding:24px 0;border-top:1.4px solid #E7E7E7;
+        grid-template-columns:calc(369 / 1107 * 100%) calc(407 / 1107 * 100%) 1fr auto;
+        column-gap:0}
+  .stmore .stawrow:first-child{padding-top:0;border-top:0}
+  .stmore .stawrow:last-child{padding-bottom:0}
+  .stmore .stawrow > span + span::before{display:none}
+  @media (max-width:1080px){
+    .st{padding:64px var(--m) 80px}
+    .stmore{width:100%;margin-top:80px;gap:64px}
+    .stmore .swrow{padding:24px 0}
+    .stmore .swrow::after{display:block}
+    .stmore .swrow:last-child::after{display:none}
+    .stmore .swhead{gap:24px}
+    .stmore .swic{width:24px;height:24px}
+    .stmore .swic::before{height:24px}
+    .stmore .swic::after{width:24px}
+    .stmore .swbody{max-width:none}
+    .stmore .swbody p{padding-top:16px;font-size:16px}
+    .stmore .staw{max-width:none}
+    .stmore .stawrow{grid-template-columns:minmax(0,1fr) auto auto;
+             column-gap:16px;row-gap:4px;padding:16px 0;font-size:16px}
+    .stmore .stawrow .stawn{grid-column:1 / -1}
+  }
+
   /* ---- 513:35373 - About / Journey ---------------------------------
      A centred head, then the timeline. Every stop is placed from the drawn
      board (1130 x 1550) as a percentage of it, so the whole thing scales as
@@ -7539,8 +7596,9 @@
     </figure>
   </section>
 
-  <!-- 513:24124 - About / Second section. Light now, and the picture cluster
-       is gone: a 436 title column and a 553 stack of three, 139 apart. -->
+  <!-- 809:53595 - About / Second section. The lede keeps its 438 / 553
+       pair; My approach and the awards now run the whole 1130 column under
+       it, 139 + 48 down. -->
   <section  data-surface="light" class="st" id="abStory">
     <div class="stwrap">
       <div class="stleft">
@@ -7548,14 +7606,12 @@
           <p class="steyebrow" id="stEyebrow"><span>Story</span><i>/</i><b>long version</b></p>
           <h2 class="sthead" id="stHead">The story behind the person doing the work.</h2>
         </div>
-        <!-- 521:37946 no longer draws the fact row here: LOCATION /
-             EXPERIENCE / TITLE / NOW moved up into the Story hero. -->
       </div>
       <div class="stcopy">
         <div class="stlede">
           <div class="stblock">
             <h3 class="stsub">As a creative</h3>
-            <p>I’m drawn to the part of design where craft meets reality; navigating
+            <p>I&rsquo;m drawn to the part of design where craft meets reality; navigating
               complex constraints and ambitious KPIs while still raising the standard
               and delight. What keeps me interested is the stretch after it works,
               when the details start deciding whether a thing feels considered or
@@ -7563,51 +7619,54 @@
           </div>
           <div class="stblock">
             <p>I love picking something up. A new tool, an interaction problem, a
-              technique I’ve seen somewhere and want to understand properly. A lot of
+              technique I&rsquo;ve seen somewhere and want to understand properly. A lot of
               what I bring to a project started as something I learned on the side and
-              later found a use for. Get inspired, keep inspiring, am I right?</p>
+              later found a use for. Get inspired, keep inspiring am I right?</p>
           </div>
           <div class="stblock">
-            <p>Lately most of that has gone into feeding my curiosity about AI. I run
-              agentic tools through my whole workflow now, daily, and I’m just as
+            <p>Lately most of that has gone into feeding my curiosity of AI. I run
+              agentic tools through my whole workflow now, daily, and I&rsquo;m just as
               interested in where they help the making itself: concepting faster,
               prototyping, testing ideas that used to be too expensive to try.</p>
           </div>
         </div>
-        <!-- 521:37972 - How I work. The body of each row opens on hover only. -->
-        <div class="stgroup">
-          <h3 class="stsub">My approach</h3>
-          <ol class="stacc">
-        <li class="swrow">
-          <div class="swhead"><span class="swlab"><p class="swn" aria-hidden="true">01</p><h4 class="swt">Connect &amp; create</h4></span><span class="swic" aria-hidden="true"></span><button type="button" class="swtog" aria-expanded="false" aria-label="Connect and create"></button></div>
-          <div class="swbody"><div><p>I like to get close to the people, the problem, and the context as early as I can. The more I understand what matters, the easier it is to move with intention.</p></div></div>
-        </li>
-        <li class="swrow">
-          <div class="swhead"><span class="swlab"><p class="swn" aria-hidden="true">02</p><h4 class="swt">Explore &amp; refine</h4></span><span class="swic" aria-hidden="true"></span><button type="button" class="swtog" aria-expanded="false" aria-label="Explore and refine"></button></div>
-          <div class="swbody"><div><p>Starting early creates room to try directions, challenge assumptions, and push the details until the experience feels considered and complete.</p></div></div>
-        </li>
-        <li class="swrow">
-          <div class="swhead"><span class="swlab"><p class="swn" aria-hidden="true">03</p><h4 class="swt">Learn &amp; evolve</h4></span><span class="swic" aria-hidden="true"></span><button type="button" class="swtog" aria-expanded="false" aria-label="Learn and evolve"></button></div>
-          <div class="swbody"><div><p>Ship it. See how the work performs in the real world, and use what you learn to keep making it better.</p></div></div>
-        </li>
-          </ol>
-        </div>
-        <!-- 670:51237 - Awards & Recognitions. One row per award, 32 apart:
-             the award in Text Dark 1, then the category, the project and the
-             year in Secondary Dark. The Skills group that used to sit here is
-             gone - it carried the component's default copy, the same three
-             rows as My approach word for word. -->
-        <div class="stgroup">
-          <h3 class="stsub">Awards &amp; Recognitions</h3>
-          <ul class="staw">
-            <li class="stawrow"><span class="stawn">ANA B2 Awards</span><span>Gold Experience</span><span>Volvo</span><span>2024</span></li>
-            <li class="stawrow"><span class="stawn">Shorty Awards</span><span>Gold Education</span><span>ETS</span><span>2025</span></li>
-            <li class="stawrow"><span class="stawn">Shorty Awards</span><span>Bronze: Website</span><span>NFL</span><span>2026</span></li>
-            <li class="stawrow"><span class="stawn">Webby Awards</span><span>Art Direction Nom.</span><span>JBL</span><span>2025</span></li>
-            <li class="stawrow"><span class="stawn">Webby Awards</span><span>Responsive UI Nom.</span><span>Volvo</span><span>2024</span></li>
-            <li class="stawrow"><span class="stawn">Webby Awards</span><span>Visual Design Nom.</span><span>NFL</span><span>2025</span></li>
-          </ul>
-        </div>
+      </div>
+    </div>
+
+    <div class="stmore">
+      <!-- 809:53606 - My approach: three 80 SemiBold rows, a 40 plus at the
+           end of each, the copy 633 wide under it. Hover opens on a pointer,
+           a tap toggles on touch. -->
+      <div class="stgroup stapp">
+        <h3 class="stsub">My approach</h3>
+        <ol class="stacc">
+          <li class="swrow">
+            <div class="swhead"><h4 class="swt">Connect &amp; create</h4><span class="swic" aria-hidden="true"></span><button type="button" class="swtog" aria-expanded="false" aria-label="Connect and create"></button></div>
+            <div class="swbody"><div><p>I like to get close to the people, the problem, and the context as early as I can. The more I understand what matters, the easier it is to move with intention.</p></div></div>
+          </li>
+          <li class="swrow">
+            <div class="swhead"><h4 class="swt">Explore &amp; refine</h4><span class="swic" aria-hidden="true"></span><button type="button" class="swtog" aria-expanded="false" aria-label="Explore and refine"></button></div>
+            <div class="swbody"><div><p>Starting early creates room to try directions, challenge assumptions, and push the details until the experience feels considered and complete.</p></div></div>
+          </li>
+          <li class="swrow">
+            <div class="swhead"><h4 class="swt">Learn &amp; improve</h4><span class="swic" aria-hidden="true"></span><button type="button" class="swtog" aria-expanded="false" aria-label="Learn and improve"></button></div>
+            <div class="swbody"><div><p>Ship it. See how the work performs in the real world, and use what you learn to keep making it better.</p></div></div>
+          </li>
+        </ol>
+      </div>
+      <!-- 809:53642 - Awards & Recognitions, full width: four columns on
+           0 / 369 / 776 with the year flush right at 1107, a hairline
+           between rows, 24 either side of it. -->
+      <div class="stgroup staws">
+        <h3 class="stsub">Awards &amp; Recognitions</h3>
+        <ul class="staw">
+          <li class="stawrow"><span class="stawn">ANA B2 Awards</span><span>Gold Experience</span><span>Volvo</span><span>2024</span></li>
+          <li class="stawrow"><span class="stawn">Shorty Awards</span><span>Gold Education</span><span>ETS</span><span>2025</span></li>
+          <li class="stawrow"><span class="stawn">Shorty Awards</span><span>Bronze: Website</span><span>NFL</span><span>2026</span></li>
+          <li class="stawrow"><span class="stawn">Webby Awards</span><span>Art Direction Nom.</span><span>JBL</span><span>2025</span></li>
+          <li class="stawrow"><span class="stawn">Webby Awards</span><span>Responsive UI Nom.</span><span>Volvo</span><span>2024</span></li>
+          <li class="stawrow"><span class="stawn">Webby Awards</span><span>Visual Design Nom.</span><span>NFL</span><span>2025</span></li>
+        </ul>
       </div>
     </div>
   </section>
