@@ -13614,6 +13614,7 @@
         return;
       }
       railH=stage.getBoundingClientRect().height;
+      if(!railH) return;          /* hidden page: keep the last good numbers */
       /* NOT scrollWidth. Chromium counts a scroll container's right padding
          in scrollWidth and Safari does not, so the row stopped 40 short there
          and ETS finished flush against the edge with no guide at all. This
@@ -13655,6 +13656,14 @@
     measure();
     addEventListener('resize', ()=>{ measure(); }, {passive:true});
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+    /* Measured while HIDDEN it reads 0. Load the site on Story, Craft or a
+       study and the rail was sized from a display:none page: --rail-h 0, the
+       section collapsed, and the logobank painted straight over the three
+       cards until a refresh. The stage's own size changing is the one signal
+       that covers every way of arriving at Home, so it re-measures on that. */
+    if('ResizeObserver' in window){
+      new ResizeObserver(()=>measure()).observe(railTrack.parentNode);
+    }
 
     let want=0, have=0, running=false;
     /* how far into the pin we are, in px: 0 on the frame it engages */
