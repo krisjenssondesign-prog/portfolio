@@ -1257,6 +1257,9 @@
   .vobleed{display:block;margin:120px 0 0;width:100%;aspect-ratio:1440 / 561.797;
            background:rgba(0,0,0,.05);overflow:hidden}
   .vosnap{aspect-ratio:1183.4 / 487.6}
+  /* the exports carry their own transparency and corners: no plate behind */
+  .pwico .vosnap,.vobleed,.vostk > .pwsgc,.vocus .pwsnt{background:none}
+  .pwico .vosnap{border-radius:0;overflow:visible}
   .vocus{margin-top:40px;display:flex;flex-direction:column;gap:24px}
   .vocusr{display:flex;gap:24px}
   .vocusr > .pwsnt{min-width:0}
@@ -8413,8 +8416,8 @@
         </div>
       </div>
       <div class="vostk">
-        <span class="vostk-a pwsgc" data-slot="375:41020"></span>
-        <span class="vostk-b pwsgc" data-slot="375:41027"></span>
+        <span class="vostk-a pwsgc" data-slot="375:41020"><img src="media/vol-str-a.webp" alt="Volvo driver at the wheel" loading="lazy" decoding="async"></span>
+        <span class="vostk-b pwsgc" data-slot="375:41027"><img src="media/vol-str-b.webp" alt="Volvo sleeper cab interior" loading="lazy" decoding="async"></span>
       </div>
     </div>
 
@@ -8427,19 +8430,19 @@
     </div>
 
     <!-- 375:41042 — full bleed, 1440 x 561.8 -->
-    <span class="vobleed" data-slot="375:41042"></span>
+    <span class="vobleed" data-slot="375:41042"><img src="media/vol-strip.webp" alt="Volvo site screens" loading="lazy" decoding="async"></span>
 
     <div class="pwico">
       <p class="pweb"><s>/</s><em>Design system snapshot</em></p>
-      <span class="nfwide vosnap" data-slot="375:45337"></span>
+      <span class="nfwide vosnap" data-slot="375:45337"><img src="media/vol-snap.webp" alt="Volvo design system snapshot" loading="lazy" decoding="async"></span>
     </div>
 
     <!-- 375:45341 — 2 x 2 on the column: 322 + 786, then 670 + 438 -->
     <div class="pwmob">
       <p class="pweb"><s>/</s><em>Customization</em></p>
       <div class="vocus">
-        <div class="vocusr"><span class="pwsnt vc-a" data-slot="375:45547"></span><span class="pwsnt vc-b" data-slot="375:45542"></span></div>
-        <div class="vocusr"><span class="pwsnt vc-c" data-slot="375:45546"></span><span class="pwsnt vc-d" data-slot="375:45554"></span></div>
+        <div class="vocusr"><span class="pwsnt vc-a" data-slot="375:45547"><img src="media/vol-cus-a.webp" alt="Volvo VNL exterior" loading="lazy" decoding="async"></span><span class="pwsnt vc-b" data-slot="375:45542"><img src="media/vol-cus-b.webp" alt="Volvo VNL cab interior" loading="lazy" decoding="async"></span></div>
+        <div class="vocusr"><span class="pwsnt vc-c" data-slot="375:45546"><img src="media/vol-cus-c.webp" alt="Volvo VNL dashboard" loading="lazy" decoding="async"></span><span class="pwsnt vc-d" data-slot="375:45554"></span></div>
       </div>
     </div>
   </section>
