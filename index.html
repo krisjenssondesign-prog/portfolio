@@ -1958,7 +1958,7 @@
      face needing a correction. The margin carries only the DIFFERENCE, since
      letter-spacing has already paid the -2%. */
   .kf{margin-right:var(--k-ft, -.06em)}   /* F|T  -8% total */
-  .ke{margin-right:var(--k-et, -.04em)}   /* E|T  -6% total — a point past the drawn -5%, which is where the two top arms actually meet in the fallback face */
+  .ke{margin-right:var(--k-et, -.05em)}   /* E|T  -7% total. At -6% the arms only TOUCHED, and two anti-aliased edges meeting exactly leave a hairline of ground between them. A further .01em (1.4px at 140) overlaps the arms so the bar reads as one solid stroke. */
   .abpul{display:flex;align-items:flex-end;gap:calc(var(--abhl) * var(--ab-pgap))}
   /* 140 on a 140 headline - the circle is exactly one type size now */
   /* The portrait is a flap card like every letter beside it: a blank disc on
