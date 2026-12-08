@@ -1163,7 +1163,7 @@
     #pgJbl .cs,#pgJbl .pw,#pgJbl .fd,
     #pgNfl .cs,#pgNfl .pw,#pgNfl .fd,
     #pgEts .cs,#pgEts .pw,
-    #pgVolvo .cs,#pgVolvo .pw{position:relative;z-index:2}
+    #pgVolvo .cs,#pgVolvo .pw,#pgVolvo .fd{position:relative;z-index:2}
     #pgJbl .nu,#pgNfl .nu,#pgEts .nu,#pgVolvo .nu{position:sticky;bottom:0;z-index:1}
   }
 
@@ -1175,6 +1175,8 @@
   .jtmquote{width:100%;display:flex;flex-direction:column;
             align-items:center;gap:24px}
   .jtm .jtmimp{margin:0 auto}
+  /* the company never wraps away from its @ */
+  .jtmat{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
   .jtmav{flex:none;width:148px;height:148px;border-radius:999px;
          overflow:hidden;background:var(--w-cont);position:relative}
   .jtmav img{position:absolute;inset:0;width:100%;height:100%;
@@ -8447,6 +8449,86 @@
     </div>
   </section>
 
+  <!-- 831:56334 · Volvo / Final Design — JBL's band. The frame still carried
+       JBL's head, rows and @JBL; rewritten for Volvo. -->
+  <section  data-surface="dark" class="fd">
+    <div class="fdhead">
+      <p class="fdeb"><b>VOLVO</b><s>/</s><em>Final design</em></p>
+      <div class="fdct">
+        <h2 class="fdt">From the reveal to your own build</h2>
+        <p class="fdlead">We paired an immersive reveal of the all-new VNL with a configurator, so drivers could explore every detail of the truck and then build their own, trim by trim, without ever leaving the story.</p>
+      </div>
+    </div>
+
+    <div class="fdrow">
+      <div class="fdindex">
+        <div class="fdi on" data-i="0" role="button" tabindex="0">
+          <div class="fdic">
+            <h3>PRODUCT REVEAL</h3>
+            <p>An immersive walkthrough of the all-new VNL, inside and out.</p>
+          </div>
+          <span class="fdiar" aria-hidden="true"><svg viewBox="0 0 37.895 25.263" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.021 12.632H35.874M25.269 2.026L35.874 12.632L25.269 23.237" stroke="currentColor" stroke-width="4.042" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <span class="fdrule ruleh" aria-hidden="true"></span>
+        <div class="fdi" data-i="1" role="button" tabindex="0">
+          <div class="fdic">
+            <h3>CONFIGURATOR</h3>
+            <p>Build your own VNL, from exterior color to trim level, in a few steps.</p>
+          </div>
+          <span class="fdiar" aria-hidden="true"><svg viewBox="0 0 37.895 25.263" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.021 12.632H35.874M25.269 2.026L35.874 12.632L25.269 23.237" stroke="currentColor" stroke-width="4.042" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+      <div class="fdpanels">
+        <div class="fdpanel" data-i="0">
+          <div class="fdtwo"><span class="fdph"><img src="media/vol-fd-1a.webp" alt="VNL launch page on mobile" loading="lazy" decoding="async"></span><span class="fdph"><img src="media/vol-fd-1b.webp" alt="VNL exterior story on mobile" loading="lazy" decoding="async"></span></div>
+          <span class="fdsc"><img src="media/vol-fd-1d.webp" alt="VNL interior styling on desktop" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="fdpanel" data-i="1">
+          <div class="fdtwo"><span class="fdph"><img src="media/vol-fd-2a.webp" alt="Configurator exterior colour on mobile" loading="lazy" decoding="async"></span><span class="fdph"><img src="media/vol-fd-2b.webp" alt="Configurator trim level on mobile" loading="lazy" decoding="async"></span></div>
+          <span class="fdsc"><img src="media/vol-fd-2d.webp" alt="Configurator on desktop" loading="lazy" decoding="async"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 831:56390 — Volvo/Will.jpeg, shipped as-is -->
+    <figure class="jtm">
+      <div class="jtmquote">
+        <span class="jtmav"><img src="media/vol-will.jpg" alt="" loading="lazy" decoding="async"></span>
+        <figcaption class="jtmcol">
+          <span class="jtmhead">
+            <span class="jtmname">Will Bender</span>
+            <span class="jtmrole">Digital Communications Manager <span class="jtmat"><s>@</s>Volvo</span></span>
+          </span>
+          <blockquote class="jtmq">&ldquo;This new digital experience leapfrogs us years ahead of our competition much like our vehicles. The bar was high and Code and Theory created a digital presence that soared even higher.&rdquo;</blockquote>
+        </figcaption>
+      </div>
+      <section class="csimp jtmimp" aria-label="Impact at launch">
+        <div class="cirow">
+        <div class="cistat">
+          <p class="cifig"><span class="cipl">+</span><span class="cival"><span
+             class="cisz" aria-hidden="true">350</span><span class="civ" data-to="350">350</span></span><span
+             class="cipct">%</span></p>
+          <p class="cicap">Visitors at launch</p>
+        </div>
+        <span class="cirule rulev" aria-hidden="true"></span>
+        <div class="cistat">
+          <p class="cifig"><span class="cipl">+</span><span class="cival"><span
+             class="cisz" aria-hidden="true">108</span><span class="civ" data-to="108">108</span></span><span
+             class="cipct">%</span></p>
+          <p class="cicap">Page views post-launch</p>
+        </div>
+        <span class="cirule rulev" aria-hidden="true"></span>
+        <div class="cistat">
+          <p class="cifig"><span class="cipl">+</span><span class="cival"><span
+             class="cisz" aria-hidden="true">991</span><span class="civ" data-to="991">991</span></span><span
+             class="cipct">%</span></p>
+          <p class="cicap">Configurator builds post-launch</p>
+        </div>
+      </div>
+      </section>
+    </figure>
+  </section>
+
   <section  data-surface="light" class="nu" aria-label="Next up">
     <div class="nublock">
       <p class="nut"><s>/</s><em>Next up</em></p>
@@ -13097,7 +13179,7 @@
      Driven from the PANELS, not from scroll maths — the panel whose middle
      is nearest the middle of the window owns the index. That keeps working
      when a panel changes height, which placeholders certainly will. */
-  document.querySelectorAll('#pgJbl .fd, #pgNfl .fd').forEach(fd=>{ (function(){
+  document.querySelectorAll('#pgJbl .fd, #pgNfl .fd, #pgVolvo .fd').forEach(fd=>{ (function(){
     if(!fd) return;
     const rv=window.__rv;
     if(rv){
